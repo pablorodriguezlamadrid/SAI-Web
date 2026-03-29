@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="page_title">SAI — Sales Augmented Intelligence | Formación en Ventas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1a3a6b; --navy-dark:#0f2347; --navy-mid:#2a5298;
+  --white:#fafaf8; --cream:#f3f1ec; --cream-dark:#e8e5dd;
+  --black:#0a0908;
+  --gray-1:#f0eeea; --gray-2:#d8d6d0; --gray-3:#a8a69f; --gray-4:#6a6860; --gray-5:#3a3830;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--white);color:var(--black);overflow-x:hidden;line-height:1.6;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 3.5rem;background:rgba(250,249,248,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--gray-1);transition:box-shadow .3s;gap:1rem;}
+nav.scrolled{box-shadow:0 2px 20px rgba(10,9,8,.06);}
+
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none;}
+.nav-links a{font-size:.85rem;color:var(--gray-4);text-decoration:none;transition:color .2s;letter-spacing:.01em;}
+.nav-links a:hover{color:var(--black);}
+.nav-cta{background:var(--navy)!important;color:var(--white)!important;padding:.55rem 1.5rem;font-weight:500!important;font-size:.85rem!important;letter-spacing:.02em;transition:background .2s!important;}
+.nav-cta:hover{background:var(--black)!important;}
+
+/* ── PAGES ── */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ── HERO — full bleed ── */
+.hero{position:relative;height:100vh;min-height:700px;display:grid;grid-template-columns:1fr 1fr;padding-top:68px;overflow:hidden;}
+.hero-img{position:relative;overflow:hidden;}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.04);animation:heroZoom 8s ease-out forwards;}
+@keyframes heroZoom{to{transform:scale(1);}}
+.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(105deg,var(--navy-dark) 0%,rgba(26,58,107,.15) 70%,transparent 100%);}
+.hero-content{display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem 5rem 3.5rem;background:var(--navy-dark);position:relative;overflow:hidden;}
+.hero-content::after{content:'';position:absolute;right:-120px;top:-120px;width:400px;height:400px;border-radius:50%;border:1px solid rgba(255,255,255,.05);}
+.hero-content::before{content:'';position:absolute;right:-60px;bottom:-60px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.04);}
+.hero-eyebrow{font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--navy-mid);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem;animation:fadeUp .6s ease both;}
+.hero-eyebrow::before{content:'';display:block;width:2.5rem;height:1px;background:var(--navy-mid);}
+.hero-h1{font-family:var(--serif);font-size:clamp(3rem,4.5vw,4.8rem);line-height:1.0;letter-spacing:-.04em;color:var(--white);margin-bottom:1.75rem;animation:fadeUp .6s .1s ease both;}
+.hero-h1 em{color:#7fa8d8;font-style:italic;}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,.55);max-width:40ch;line-height:1.7;font-weight:300;margin-bottom:2.5rem;animation:fadeUp .6s .2s ease both;}
+.hero-pills{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2.5rem;animation:fadeUp .6s .25s ease both;}
+.hero-pill{font-size:.85rem;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:.75rem;}
+.hero-pill::before{content:'';width:5px;height:5px;background:#7fa8d8;flex-shrink:0;}
+.hero-btns{display:flex;gap:1rem;align-items:center;animation:fadeUp .6s .3s ease both;}
+.btn-white{background:var(--white);color:var(--navy-dark);padding:.9rem 2rem;font-size:.875rem;font-weight:500;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,transform .15s;}
+.btn-white:hover{background:var(--cream);transform:translateY(-1px);}
+.btn-outline{color:rgba(255,255,255,.65);font-size:.875rem;text-decoration:none;display:flex;align-items:center;gap:.5rem;transition:color .2s,gap .2s;}
+.btn-outline:hover{color:var(--white);gap:.8rem;}
+.btn-outline::after{content:'→';}
+
+/* hero stats inside image */
+.hero-stats-overlay{position:absolute;bottom:0;left:0;right:0;padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;background:linear-gradient(to top,rgba(10,9,8,.85) 0%,transparent 100%);}
+.hstat{border-left:2px solid rgba(127,168,216,.5);padding-left:.75rem;}
+.hstat-n{font-family:var(--serif);font-size:2.2rem;color:#fff;letter-spacing:-.04em;line-height:1;}
+.hstat-l{font-size:.75rem;color:rgba(255,255,255,.5);margin-top:.2rem;line-height:1.3;}
+
+/* ── TICKER ── */
+.ticker{background:var(--navy);overflow:hidden;padding:.9rem 0;position:relative;}
+.ticker-track{display:flex;gap:2rem;white-space:nowrap;animation:ticker 28s linear infinite;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{font-size:.78rem;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase;flex-shrink:0;}
+.ticker-item strong{color:rgba(255,255,255,.9);font-weight:500;}
+.ticker-sep{color:rgba(255,255,255,.2);flex-shrink:0;}
+
+/* ── SECTION BASE ── */
+.s{padding:7.5rem 3.5rem;}
+.s.cream{background:var(--cream);}
+.s.dark{background:var(--navy-dark);color:var(--white);}
+.s.black{background:var(--black);color:var(--white);}
+.ey{font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:1.25rem;}
+.s.dark .ey,.s.black .ey{color:rgba(127,168,216,.8);}
+.h2{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.08;letter-spacing:-.035em;margin-bottom:1.5rem;}
+.s.dark .h2,.s.black .h2{color:var(--white);}
+.lead{font-size:1.05rem;color:var(--gray-4);line-height:1.75;font-weight:300;max-width:58ch;margin-bottom:1.5rem;}
+.s.dark .lead,.s.black .lead{color:rgba(255,255,255,.45);}
+
+/* ── ABOUT ── */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:620px;}
+.about-photo{position:relative;overflow:hidden;}
+.about-photo img{width:100%;height:100%;object-fit:cover;transition:transform 8s ease;}
+.about-photo:hover img{transform:scale(1.04);}
+.about-photo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,35,71,.9) 0%,rgba(15,35,71,.1) 60%,transparent 100%);}
+.about-photo-caption{position:absolute;bottom:0;left:0;right:0;padding:2.5rem;}
+.aq{font-family:var(--serif);font-size:1.25rem;line-height:1.4;color:#fff;font-style:italic;border-left:2px solid rgba(127,168,216,.6);padding-left:1.25rem;margin-bottom:.9rem;}
+.aa-name{font-size:.82rem;font-weight:500;color:rgba(255,255,255,.85);padding-left:1.35rem;}
+.aa-role{font-size:.75rem;color:rgba(255,255,255,.45);padding-left:1.35rem;}
+.about-text{background:var(--cream);padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center;}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--gray-2);margin-top:3rem;}
+.pillar{background:var(--cream);padding:2rem 1.75rem;}
+.pillar-n{font-family:var(--serif);font-size:2.5rem;color:var(--navy);opacity:.2;line-height:1;margin-bottom:.75rem;}
+.pillar-t{font-family:var(--serif);font-size:1.05rem;margin-bottom:.5rem;}
+.pillar-d{font-size:.875rem;color:var(--gray-4);line-height:1.7;font-weight:300;}
+
+/* ── SERVICES ── */
+.svcs{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5px;background:var(--gray-2);margin-top:3.5rem;}
+.svc{background:var(--cream);padding:3rem 2.5rem;position:relative;cursor:pointer;transition:background .25s;overflow:hidden;}
+.svc:hover{background:var(--white);}
+.svc-bg{position:absolute;inset:0;opacity:0;transition:opacity .35s;}
+.svc-bg img{width:100%;height:100%;object-fit:cover;}
+.svc-bg-overlay{position:absolute;inset:0;background:rgba(15,35,71,.88);}
+.svc:hover .svc-bg{opacity:1;}
+.svc:hover .svc-n,.svc:hover .svc-t,.svc:hover .svc-d{color:var(--white)!important;}
+.svc-n{font-family:var(--serif);font-size:.875rem;color:var(--navy);margin-bottom:1.5rem;opacity:.7;position:relative;z-index:1;transition:color .25s;}
+.svc-t{font-family:var(--serif);font-size:1.75rem;letter-spacing:-.025em;margin-bottom:1rem;line-height:1.15;position:relative;z-index:1;transition:color .25s;}
+.svc-d{font-size:.9rem;color:var(--gray-4);line-height:1.75;font-weight:300;position:relative;z-index:1;transition:color .25s;}
+.svc-arrow{position:absolute;bottom:2rem;right:2rem;width:36px;height:36px;border:1px solid var(--navy);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--navy);opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s;z-index:1;}
+.svc:hover .svc-arrow{opacity:1;transform:scale(1);border-color:rgba(255,255,255,.4);color:var(--white);}
+
+/* ── FULL-WIDTH IMAGE TEXT ── */
+.fw-img{position:relative;height:520px;overflow:hidden;}
+.fw-img img{width:100%;height:100%;object-fit:cover;object-position:center 35%;}
+.fw-img-ov{position:absolute;inset:0;}
+.fw-img-txt{position:absolute;inset:0;display:flex;align-items:flex-end;padding:4rem 3.5rem;}
+.fw-quote{font-family:var(--serif);font-size:clamp(2rem,4vw,3.5rem);color:#fff;line-height:1.1;letter-spacing:-.03em;max-width:20ch;}
+.fw-quote em{color:#7fa8d8;font-style:italic;}
+
+/* ── CASES ── */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--gray-2);}
+.case{background:var(--white);padding:3rem 2.5rem;border-right:1px solid var(--gray-1);display:flex;flex-direction:column;}
+.case:last-child{border-right:none;}
+.case-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;}
+.case-sector-tag{font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--cream);padding:.35rem .85rem;}
+.case-num{font-family:var(--serif);font-size:3.5rem;letter-spacing:-.06em;line-height:1;color:var(--navy);}
+.case-num-label{font-size:.75rem;color:var(--gray-3);margin-top:.2rem;line-height:1.3;}
+.case-divider{height:1px;background:var(--gray-1);margin-bottom:1.5rem;}
+.case-body{font-size:.875rem;color:var(--gray-4);line-height:1.7;font-weight:300;flex:1;}
+
+/* ── SECTORS ── */
+.sectors-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--gray-2);margin-top:3.5rem;}
+.sector{position:relative;height:340px;overflow:hidden;cursor:pointer;background:var(--navy);}
+.sector img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s ease;display:block;}
+.sector:hover img{transform:scale(1.06);}
+.sector-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,35,71,.9) 0%,rgba(15,35,71,.3) 60%,transparent 100%);transition:background .3s;}
+.sector:hover .sector-ov{background:linear-gradient(to top,rgba(15,35,71,.95) 0%,rgba(15,35,71,.5) 100%);}
+.sector-info{position:absolute;bottom:0;left:0;right:0;padding:1.75rem 1.5rem;}
+.sector-name{font-family:var(--serif);font-size:clamp(1rem,3vw,1.3rem);color:#fff;letter-spacing:-.02em;margin-bottom:.4rem;}
+.sector-desc{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.5;max-height:0;overflow:hidden;transition:max-height .35s ease,opacity .3s;}
+.sector:hover .sector-desc{max-height:80px;opacity:1;}
+
+/* ── LOGOS ── */
+.logos-s{padding:5rem 3.5rem;background:var(--white);border-top:1px solid var(--gray-1);border-bottom:1px solid var(--gray-1);}
+.logos-ey{font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gray-3);text-align:center;margin-bottom:3rem;}
+.logos-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:var(--gray-1);}
+.logo-cell{background:var(--white);display:flex;align-items:center;justify-content:center;padding:1.75rem 1.5rem;border:1px solid var(--gray-1);margin:-1px 0 0 -1px;transition:background .2s;}
+.logo-cell:hover{background:var(--cream);}
+.logo-cell img{max-height:28px;max-width:100px;width:auto;object-fit:contain;filter:grayscale(1) opacity(.4);transition:filter .25s;}
+.logo-cell:hover img{filter:grayscale(0) opacity(1);}
+.logo-cell span{font-size:.78rem;font-weight:500;color:var(--gray-3);text-align:center;line-height:1.3;letter-spacing:.02em;}
+.logo-cell:hover span{color:var(--navy);}
+
+/* ── GALLERY GRID ── */
+.gal3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin:0;}
+.gal3-item{aspect-ratio:4/3;overflow:hidden;position:relative;}
+.gal3-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.gal3-item:hover img{transform:scale(1.05);}
+.gal3-item.tall{grid-row:span 2;aspect-ratio:unset;}
+.gal2{display:grid;grid-template-columns:1fr 1fr;gap:3px;}
+.gal2-item{height:380px;overflow:hidden;}
+.gal2-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.gal2-item:hover img{transform:scale(1.04);}
+
+/* ── BLOG ── */
+.blog-hero-img{height:380px;overflow:hidden;position:relative;margin-bottom:3px;}
+.blog-hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
+.blog-hero-img-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(15,35,71,.85) 0%,rgba(15,35,71,.2) 60%,transparent 100%);}
+.blog-hero-content{position:absolute;top:50%;left:3.5rem;transform:translateY(-50%);max-width:48ch;}
+.blog-hero-tag{font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(127,168,216,.8);margin-bottom:.75rem;}
+.blog-hero-title{font-family:var(--serif);font-size:clamp(1.5rem,2.5vw,2.2rem);color:#fff;line-height:1.2;letter-spacing:-.025em;margin-bottom:1rem;}
+.blog-hero-excerpt{font-size:.875rem;color:rgba(255,255,255,.6);line-height:1.65;font-weight:300;}
+.blog-small{display:grid;grid-template-columns:1fr 1fr;gap:3px;}
+.bpost{background:var(--cream);padding:2rem;cursor:pointer;transition:background .2s;}
+.bpost:hover{background:var(--white);}
+.bpost-tag{font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:.85rem;}
+.bpost-title{font-family:var(--serif);font-size:1.1rem;line-height:1.3;margin-bottom:.75rem;}
+.bpost-exc{font-size:.85rem;color:var(--gray-4);line-height:1.65;font-weight:300;}
+.bpost-meta{margin-top:1.25rem;font-size:.72rem;color:var(--gray-3);display:flex;gap:.85rem;}
+
+/* ── TEAM ── */
+.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5px;background:var(--gray-2);margin-top:3.5rem;}
+.tcard{background:var(--cream);padding:3rem 2.5rem;}
+.tcard-name{font-family:var(--serif);font-size:1.6rem;letter-spacing:-.025em;margin-bottom:.3rem;}
+.tcard-role{font-size:.72rem;color:var(--navy);letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-bottom:1.25rem;}
+.tcard-bio{font-size:.9rem;color:var(--gray-4);line-height:1.75;font-weight:300;}
+
+/* ── VALUES ── */
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(255,255,255,.06);margin-top:3.5rem;}
+.val{padding:2.5rem 2rem;border-top:1px solid rgba(255,255,255,.1);}
+.val-t{font-family:var(--serif);font-size:1.2rem;color:var(--white);margin-bottom:.65rem;}
+.val-d{font-size:.875rem;color:rgba(255,255,255,.4);line-height:1.75;font-weight:300;}
+
+/* ── CONTACT ── */
+.contact-hero{min-height:50vh;background:var(--navy-dark);display:flex;align-items:flex-end;padding:8rem 3.5rem 5rem;padding-top:calc(68px + 3.5rem);}
+.contact-h1{font-family:var(--serif);font-size:clamp(3rem,5vw,5rem);letter-spacing:-.045em;line-height:.95;color:var(--white);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:start;}
+.cinfo-l{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);font-weight:500;margin-bottom:.3rem;}
+.cinfo-v{font-size:.95rem;color:var(--gray-4);}
+.cf{display:flex;flex-direction:column;gap:1rem;}
+.ff{display:flex;flex-direction:column;gap:.35rem;}
+.ff label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-3);font-weight:500;}
+.ff input,.ff select,.ff textarea{border:1px solid var(--gray-2);background:var(--white);padding:.9rem 1rem;font-family:var(--sans);font-size:.9rem;color:var(--black);outline:none;transition:border-color .2s;}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--navy);}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+/* ── FOOTER ── */
+footer{background:var(--black);padding:5rem 3.5rem 2.5rem;}
+.fg{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:4rem;}
+.fl{font-family:var(--serif);font-size:2rem;letter-spacing:-.03em;color:var(--white);margin-bottom:.9rem;}
+.fl span{color:rgba(127,168,216,.7);}
+.ft{font-size:.875rem;color:rgba(255,255,255,.3);line-height:1.7;font-weight:300;max-width:32ch;}
+.fct{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:1.25rem;font-weight:500;}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:.7rem;}
+.flinks a{font-size:.875rem;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s;cursor:pointer;}
+.flinks a:hover{color:var(--white);}
+.fb{border-top:1px solid rgba(255,255,255,.07);padding-top:2rem;display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.2);}
+
+/* ── SERVICE DETAIL ── */
+.svc-hero{background:var(--navy-dark);padding:8.5rem 3.5rem 5.5rem;padding-top:calc(68px + 4rem);position:relative;overflow:hidden;}
+.svc-hero::after{content:'';position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:500px;height:500px;border-radius:50%;border:1px solid rgba(255,255,255,.04);}
+.svc-hero-h1{font-family:var(--serif);font-size:clamp(3rem,5.5vw,5.5rem);letter-spacing:-.045em;line-height:.95;color:var(--white);margin-bottom:1.5rem;}
+.svc-hero-h1 em{color:#7fa8d8;font-style:italic;}
+.svc-hero-p{font-size:1.05rem;color:rgba(255,255,255,.45);max-width:55ch;font-weight:300;line-height:1.7;}
+.svc-detail{padding:6rem 3.5rem;display:grid;grid-template-columns:220px 1fr;gap:5rem;border-bottom:1px solid var(--gray-1);}
+.svc-detail:nth-child(even){background:var(--cream);}
+.svc-dn{font-family:var(--serif);font-size:6rem;color:var(--navy);opacity:.1;line-height:1;}
+.svc-dt{font-family:var(--serif);font-size:2.4rem;letter-spacing:-.035em;margin-bottom:1.35rem;}
+.svc-db{font-size:1rem;color:var(--gray-4);line-height:1.8;font-weight:300;margin-bottom:1rem;}
+.sdl{list-style:none;margin:1.25rem 0 1.75rem;display:flex;flex-direction:column;gap:.55rem;}
+.sdl li{font-size:.9rem;color:var(--gray-4);display:flex;align-items:flex-start;gap:.7rem;font-weight:300;line-height:1.55;}
+.sdl li::before{content:'';display:block;width:5px;height:5px;background:var(--navy);margin-top:.5em;flex-shrink:0;}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;}
+.tag{font-size:.72rem;padding:.3rem .85rem;border:1px solid var(--gray-2);color:var(--gray-4);letter-spacing:.04em;}
+
+/* ── ABOUT PAGE ── */
+.about-pg-hero{background:var(--cream);padding:8rem 3.5rem 5rem;padding-top:calc(68px + 3.5rem);}
+.about-pg-h1{font-family:var(--serif);font-size:clamp(2.8rem,5vw,4.5rem);letter-spacing:-.04em;line-height:1.05;margin-bottom:1.5rem;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .65s ease both;}
+.fu1{animation-delay:.1s;}.fu2{animation-delay:.2s;}.fu3{animation-delay:.3s;}.fu4{animation-delay:.4s;}
+
+/* ── RESPONSIVE ── */
+/* ── TABLET (≤1024px) ── */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;height:auto;}
+  .hero-content{padding:7rem 2.5rem 4rem;min-height:55vh;}
+  .hero-img{height:55vh;}
+  .about-wrap{grid-template-columns:1fr;}
+  .about-photo{height:420px;}
+  .sectors-wrap{grid-template-columns:repeat(2,1fr);}
+  .logos-grid{grid-template-columns:repeat(4,1fr);}
+  .cases{grid-template-columns:1fr 1fr;}
+  .case{border-right:none;border-bottom:1px solid var(--gray-1);}
+  .cases .case:nth-child(odd){border-right:1px solid var(--gray-1);}
+  .gal3{grid-template-columns:1fr 1fr;}
+  .gal3-item.tall{grid-row:auto;aspect-ratio:4/3;}
+  .svc-detail{grid-template-columns:120px 1fr;gap:2.5rem;}
+  .contact-grid{grid-template-columns:1fr 1.2fr;gap:3rem;}
+  .fg{grid-template-columns:1fr 1fr;gap:2rem;}
+  .s{padding:5rem 2.5rem;}
+  footer{padding:3.5rem 2.5rem 2rem;}
+  .logos-s{padding:4rem 2.5rem;}
+}
+
+/* ── MOBILE (≤768px) ── */
+@media(max-width:768px){
+  /* ── NAV ── */
+  nav{padding:0 1rem;}
+  .nav-links{display:none;}
+  .hamburger{display:flex!important;}
+  .lang-toggle{border-color:var(--gray-2);}
+  .lang-btn{padding:.3rem .55rem;font-size:.68rem;}
+  nav>a img{height:32px!important;}
+
+  .nav-mobile-open .nav-links{
+    display:flex!important;flex-direction:column;position:fixed;
+    top:68px;left:0;right:0;bottom:0;
+    background:rgba(250,249,248,.98);backdrop-filter:blur(16px);
+    padding:2rem 1.5rem;gap:0;z-index:199;align-items:stretch;
+    overflow-y:auto;
+  }
+  .nav-mobile-open .nav-links li{border-bottom:1px solid var(--gray-1);}
+  .nav-mobile-open .nav-links a{
+    display:block;padding:1rem 0;font-size:1rem;
+    color:var(--black);font-weight:400;
+  }
+  .nav-mobile-open .nav-links .nav-cta{
+    margin-top:1rem;text-align:center;padding:.9rem;
+    display:block;background:var(--navy)!important;color:var(--white)!important;
+  }
+
+  /* ── SECTIONS — override all paddings ── */
+  .s{padding:3.5rem 1.25rem!important;}
+  .s.dark{padding:3.5rem 1.25rem!important;}
+  .s.black{padding:3.5rem 1.25rem!important;}
+  .s.cream{padding:3.5rem 1.25rem!important;}
+  .svc-hero{padding:calc(68px + 1.5rem) 1.25rem 3rem!important;}
+  .about-pg-hero{padding:calc(68px + 1.5rem) 1.25rem 3rem!important;}
+  .contact-hero{padding:calc(68px + 1.5rem) 1.25rem 3rem!important;}
+  .svc-detail{padding:2.5rem 1.25rem!important;grid-template-columns:1fr!important;gap:.5rem!important;}
+  .logos-s{padding:3rem 1.25rem!important;}
+  .about-text{padding:2.5rem 1.25rem!important;}
+  footer{padding:3rem 1.25rem 2rem!important;}
+
+  /* ── INLINE PADDED SECTIONS ── */
+  [style*="padding:5rem 3.5rem"]{padding:3rem 1.25rem!important;}
+  [style*="padding:8rem 3.5rem"]{padding:calc(68px + 1.5rem) 1.25rem 2.5rem!important;}
+  [style*="padding:0 3.5rem 5rem"]{padding:0 1.25rem 3rem!important;}
+  [style*="padding:2.5rem 2rem"]{padding:1.75rem 1.25rem!important;}
+  [style*="padding:3rem 2.5rem"]{padding:2rem 1.25rem!important;}
+
+  /* ── GRIDS → single column ── */
+  .svcs,.pillars,.vals,.team-grid,.blog-small,.gal2,.fr,.cases,.contact-grid{grid-template-columns:1fr!important;}
+  .resp-2col{grid-template-columns:1fr!important;}
+  .resp-3col{grid-template-columns:1fr!important;padding-left:1.25rem!important;padding-right:1.25rem!important;}
+  .sectors-wrap{grid-template-columns:1fr 1fr!important;}
+  .logos-grid{grid-template-columns:repeat(3,1fr)!important;}
+  .fg{grid-template-columns:1fr!important;}
+  .gal3{grid-template-columns:1fr!important;}
+
+  /* ── CASE CARDS ── */
+  .case{border-right:none!important;border-bottom:1px solid var(--gray-1)!important;}
+  .cases .case:nth-child(odd){border-right:none!important;}
+
+  /* ── HERO ── */
+  .hero{grid-template-columns:1fr!important;}
+  .hero-content{padding:calc(68px + 1.5rem) 1.25rem 3rem!important;min-height:auto!important;}
+  .hero-img{height:50vw;min-height:220px;}
+  .hero-h1{font-size:clamp(2.2rem,8vw,3rem)!important;}
+  .hero-stats-overlay{grid-template-columns:1fr 1fr!important;padding:1rem .75rem!important;gap:.65rem!important;}
+  .hstat-n{font-size:1.4rem!important;}
+  .hstat-l{font-size:.65rem!important;line-height:1.2!important;}
+
+  /* ── ABOUT ── */
+  .about-wrap{grid-template-columns:1fr!important;}
+  .about-photo{height:260px!important;}
+
+  /* ── SECTORS ── */
+  .sector{height:180px!important;min-height:180px!important;}
+  .sector-name{font-size:1rem!important;}
+
+  /* ── LOGOS ── */
+  .logo-cell{padding:1rem .75rem!important;}
+  .logo-cell img{max-height:20px!important;max-width:70px!important;}
+  .logo-cell span{font-size:.72rem!important;}
+  .logos-ey{font-size:.65rem!important;margin-bottom:2rem!important;}
+
+  /* ── GALLERY ── */
+  .gal3-item{aspect-ratio:16/9!important;}
+  .gal3-item.tall{grid-row:auto!important;aspect-ratio:16/9!important;}
+  .gal2-item{height:200px!important;}
+
+  /* ── FW IMAGE ── */
+  .fw-img{height:260px!important;}
+  .fw-img-txt{padding:1.5rem 1.25rem!important;}
+  .fw-quote{font-size:clamp(1.2rem,4.5vw,1.6rem)!important;}
+
+  /* ── BLOG ── */
+  .blog-hero-img{height:240px!important;}
+  .blog-hero-content{left:1.25rem!important;right:1.25rem!important;top:auto!important;bottom:1.5rem!important;transform:none!important;}
+  .blog-hero-title{font-size:1rem!important;}
+  .blog-hero-excerpt{display:none;}
+
+  /* ── BUTTONS ── */
+  .btn-white,.btn-primary,.btn-outline{font-size:.82rem!important;}
+  .btn-white{padding:.8rem 1.5rem!important;}
+  .hero-btns{flex-direction:column!important;align-items:flex-start!important;gap:.75rem!important;}
+  [style*="align-self:flex-start"]{width:100%!important;text-align:center!important;display:block!important;}
+
+  /* ── TYPOGRAPHY ── */
+  .h2{font-size:clamp(1.7rem,5.5vw,2.2rem)!important;}
+  .svc-dt{font-size:clamp(1.5rem,5vw,1.9rem)!important;}
+  .svc-hero-h1{font-size:clamp(2rem,7vw,3rem)!important;}
+  .about-pg-h1{font-size:clamp(2rem,7vw,3rem)!important;}
+  .contact-h1{font-size:clamp(2.2rem,8vw,3.5rem)!important;}
+  .lead{font-size:.95rem!important;}
+
+  /* ── TICKER ── */
+  .ticker{padding:.6rem 0;}
+  .ticker-item{font-size:.72rem!important;}
+
+  /* ── CASES HERO ── */
+  .case{padding:2rem 1.25rem!important;}
+  .case-num{font-size:2.5rem!important;}
+  .case-top{flex-direction:column!important;gap:.75rem!important;}
+
+  /* ── TESTIMONIALS ── */
+  [style*="padding:3rem 2.5rem"]{padding:2rem 1.25rem!important;}
+  .hstat{padding-left:.75rem!important;}
+
+  /* ── FORM ── */
+  .form-submit-btn{width:100%!important;align-self:stretch!important;text-align:center!important;}
+  .cf{gap:.75rem!important;}
+  .fr{grid-template-columns:1fr!important;}
+
+  /* ── FOOTER ── */
+  .fg{gap:1.5rem!important;}
+  .fl img{height:36px!important;}
+  .fb{flex-direction:column!important;gap:.5rem!important;font-size:.72rem!important;}
+
+  /* ── PARA QUIEN ── */
+  [style*="display:flex;gap:1.5rem;align-items:flex-start"]{gap:1rem!important;}
+  [style*="width:40px;height:40px"]{width:32px!important;height:32px!important;flex-shrink:0!important;}
+}
+
+/* ── SMALL MOBILE (≤420px) ── */
+@media(max-width:420px){
+  .sectors-wrap{grid-template-columns:1fr!important;}
+  .logos-grid{grid-template-columns:repeat(2,1fr)!important;}
+  .hero-stats-overlay{grid-template-columns:1fr!important;}
+  .hstat-n{font-size:1.6rem!important;}
+  .hero-h1{font-size:2rem!important;}
+  .lang-btn{padding:.28rem .45rem!important;font-size:.65rem!important;}
+  nav>a img{height:28px!important;}
+}
+
+  /* ── LANG TOGGLE ── */
+  .lang-toggle{display:flex;align-items:center;gap:0;border:1px solid var(--gray-2);overflow:hidden;flex-shrink:0;}
+  .lang-btn{padding:.35rem .7rem;font-size:.72rem;font-weight:500;letter-spacing:.06em;cursor:pointer;border:none;background:transparent;color:var(--gray-3);transition:background .15s,color .15s;font-family:var(--sans);}
+  .lang-btn.active{background:var(--navy);color:var(--white);}
+  .lang-btn:hover:not(.active){background:var(--gray-1);color:var(--black);}
+
+
+  /* ── LOGO RESPONSIVE ── */
+  @media(max-width:768px){
+    nav>a img{height:28px!important;max-width:120px!important;}
+    .hero-content img[src*="logo"]{height:clamp(28px,6vw,40px)!important;max-width:160px!important;}
+    .svc-hero img[src*="logo"],.about-pg-hero img[src*="logo"],.contact-hero img[src*="logo"]{height:32px!important;max-width:140px!important;}
+    footer img[src*="logo"]{height:36px!important;}
+  }
+
+</style>
+<link rel="icon" type="image/png" href="logo-simbolo.png">
+</head>
+<body>
+
+<nav id="mainnav">
+  <a href="#" onclick="show('home')" style="display:flex;align-items:center;text-decoration:none;"><img src="logo-horizontal.png" alt="SAI — Sales Augmented Intelligence" style="height:36px;width:auto;object-fit:contain;mix-blend-mode:multiply;"></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="show('home')" data-i18n="nav_home">Inicio</a></li>
+    <li><a href="#" onclick="show('servicios')" data-i18n="nav_services">Servicios</a></li>
+    <li><a href="#" onclick="show('nosotros')" data-i18n="nav_about">Nosotros</a></li>
+    <li><a href="#" onclick="show('blog')" data-i18n="nav_blog">Blog</a></li>
+    <li><a href="#" class="nav-cta" onclick="show('contacto')" data-i18n="nav_contact">Contactar</a></li>
+  </ul>
+  <div class="lang-toggle" id="langToggle">
+    <button class="lang-btn active" id="btnES" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menú" style="display:none;background:none;border:none;cursor:pointer;padding:.5rem;flex-direction:column;gap:5px;z-index:201;">
+    <span class="ham-line" style="display:block;width:22px;height:2px;background:var(--black);transition:transform .25s,opacity .25s;"></span>
+    <span class="ham-line" style="display:block;width:22px;height:2px;background:var(--black);transition:opacity .25s;"></span>
+    <span class="ham-line" style="display:block;width:22px;height:2px;background:var(--black);transition:transform .25s,opacity .25s;"></span>
+  </button>
+</nav>
+
+
+<!-- ══════════ HOME ══════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div style="margin-bottom:2rem;"><img src="logo-horizontal.png" alt="SAI" style="height:clamp(36px,5vw,48px);width:auto;max-width:220px;object-fit:contain;"></div>
+      <div class="hero-eyebrow" data-i18n="hero_eyebrow">25 años de ventas reales. De las de verdad.</div>
+      <h1 class="hero-h1" data-i18n="hero_h1">La sabiduría<br>comercial de<br><em>toda la vida.</em></h1>
+      <p class="hero-desc" data-i18n="hero_desc">Transformamos la forma en que tu equipo entiende la venta. Sin plantillas. Con criterio. Con resultados medibles.</p>
+      <div class="hero-pills">
+        <div class="hero-pill" data-i18n="hero_pill1">No empezamos por la teoría, empezamos por tu realidad</div>
+        <div class="hero-pill" data-i18n="hero_pill2">No damos respuestas prefabricadas, enseñamos a hacer preguntas que abren puertas</div>
+        <div class="hero-pill" data-i18n="hero_pill3">No formamos para entretener, formamos para que tu equipo venda con criterio</div>
+      </div>
+      <div class="hero-btns">
+        <a href="#" class="btn-white" onclick="show('servicios')" data-i18n="hero_btn_services">Ver servicios</a>
+        <a href="#" class="btn-outline" onclick="show('nosotros')">Quiénes somos</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1200&q=90&auto=format&fit=crop" alt="Equipo comercial en sesión estratégica">
+      <div class="hero-img-overlay"></div>
+      <div class="hero-stats-overlay">
+        <div class="hstat"><div class="hstat-n">+27%</div><div class="hstat-l" data-i18n="hstat1_l">Calidad de interacciones — sector farma</div></div>
+        <div class="hstat"><div class="hstat-n">+18%</div><div class="hstat-l" data-i18n="hstat2_l">Pipeline B2B tech en 3 meses</div></div>
+        <div class="hstat"><div class="hstat-n">25</div><div class="hstat-l" data-i18n="hstat3_l">Años de experiencia comercial real</div></div>
+        <div class="hstat"><div class="hstat-n">4</div><div class="hstat-l" data-i18n="hstat4_l">Sectores: farma, tech, energía, servicios</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item"><strong>Formación en ventas</strong></span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Consultoría comercial</strong></span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Farmacéutico · Tecnología · Energía · Servicios profesionales</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">España e Iberoamérica</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Sin plantillas. Con criterio.</strong></span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Resultados medibles.</strong></span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Formación en ventas</strong></span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Consultoría comercial</strong></span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Farmacéutico · Tecnología · Energía · Servicios profesionales</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">España e Iberoamérica</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Sin plantillas. Con criterio.</strong></span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Resultados medibles.</strong></span><span class="ticker-sep">·</span>
+    </div>
+  </div>
+
+  <!-- ABOUT PREVIEW -->
+  <div class="about-wrap">
+    <div class="about-photo">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=90&auto=format&fit=crop" alt="Sesión de formación comercial SAI">
+      <div class="about-photo-overlay"></div>
+      <div class="about-photo-caption">
+        <div class="aq" data-i18n="about_quote">"Vender ya no va de empujar. Va de comprender, conversar y generar confianza."</div>
+        <div class="aa-name">Jacobo Ducay</div>
+        <div class="aa-role" data-i18n="about_author_role">+25 años de experiencia en desarrollo comercial</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="ey" id="ey_about">Por qué SAI</div>
+      <h2 class="h2" id="h2_about">No usamos plantillas.<br>Usamos criterio.</h2>
+      <p class="lead" id="p1_about">Si tu equipo sigue tirando de argumentos genéricos, si repite discursos que suenan calcados al de la competencia, si nota que los clientes escuchan con una ceja levantada… algo hay que cambiar.</p>
+      <p class="lead" id="p2_about">En SAI entendemos que cada empresa, cada sector y cada equipo tiene su propia historia. Diseñamos entrenamientos con casos reales, ejercicios grabados y feedback concreto. Y lo medimos.</p>
+      <div class="pillars">
+        <div class="pillar"><div class="pillar-n">01</div><div class="pillar-t" id="pillar1_t">Escucha con intención</div><div class="pillar-d" id="pillar1_d">Detectar lo que el cliente realmente necesita, aunque no lo diga.</div></div>
+        <div class="pillar"><div class="pillar-n">02</div><div class="pillar-t" id="pillar2_t">Convierte la objeción</div><div class="pillar-d" id="pillar2_d">Cada objeción es una oportunidad para profundizar. No para rebatir.</div></div>
+        <div class="pillar"><div class="pillar-n">03</div><div class="pillar-t" id="pillar3_t">Habla con propósito</div><div class="pillar-d" id="pillar3_d">Un discurso que no suene a copia y que de verdad mueva a la acción.</div></div>
+      </div>
+      <div style="margin-top:2.5rem;"><a href="#" class="btn-outline" style="color:var(--navy);display:inline-flex;" onclick="show('nosotros')">Conocer el equipo</a></div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <div class="s" style="background:var(--navy-dark);">
+    <div class="ey" style="color:rgba(127,168,216,.8);" id="svcs_eyebrow">Servicios</div>
+    <h2 class="h2" style="color:var(--white);" id="svcs_h2">Lo que hacemos</h2>
+    <p class="lead" style="color:rgba(255,255,255,.5);" id="svcs_lead">No ofrecemos soluciones estándar. Escuchamos. Entendemos tu contexto. Diseñamos una intervención que tenga impacto real.</p>
+    <div class="svcs">
+      <div class="svc" onclick="show('servicios')">
+        <div class="svc-bg"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&q=80&auto=format&fit=crop" alt=""><div class="svc-bg-overlay"></div></div>
+        <div class="svc-n">01</div>
+        <div class="svc-t" id="svc1_t">Formación<br>en ventas</div>
+        <div class="svc-d" id="svc1_d">Una experiencia práctica pensada para gente real que vende en mercados reales. Con casos del propio equipo, ejercicios grabados y feedback concreto. Sin paja. Sin trucos.</div>
+        <div class="svc-arrow">→</div>
+      </div>
+      <div class="svc" onclick="show('servicios')">
+        <div class="svc-bg"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=900&q=80&auto=format&fit=crop" alt=""><div class="svc-bg-overlay"></div></div>
+        <div class="svc-n">02</div>
+        <div class="svc-t" id="svc2_t">Consultoría<br>comercial</div>
+        <div class="svc-d" id="svc2_d">Estrategias de venta a medida de cada negocio. Trabajamos con nuestros clientes para entender sus objetivos, desafíos y visión a largo plazo — y lo convertimos en resultados.</div>
+        <div class="svc-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL WIDTH IMAGE + QUOTE -->
+  <div class="fw-img">
+    <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=1800&q=90&auto=format&fit=crop" alt="Formación de equipos de ventas SAI">
+    <div class="fw-img-ov" style="background:linear-gradient(to right,rgba(15,35,71,.85) 0%,rgba(15,35,71,.35) 50%,rgba(15,35,71,.1) 100%);"></div>
+    <div class="fw-img-txt">
+      <div class="fw-quote" data-i18n="fw_quote1">¿O acaso crees que Rafa Nadal llegó a ser campeón leyendo <em>manuales?</em></div>
+    </div>
+  </div>
+
+  <!-- CASOS -->
+  <div class="s" style="padding-bottom:0;">
+    <div class="ey" id="cases_eyebrow">Resultados reales</div>
+    <h2 class="h2" id="cases_h2">Impacto medible,<br>no una sensación</h2>
+    <p class="lead" id="cases_lead">En SAI no hablamos de transformación comercial en abstracto. La vemos en cada cliente que entrena con nosotros.</p>
+  </div>
+  <div class="cases">
+    <div class="case">
+      <div class="case-top">
+        <div class="case-sector-tag" id="case1_tag">Farmacéutico</div>
+        <div><div class="case-num">+27%</div><div class="case-num-label" id="case1_nl">calidad de interacciones</div></div>
+      </div>
+      <div class="case-divider"></div>
+      <p class="case-body" id="case1_b">Equipos con perfil técnico y dificultad para generar conversaciones estratégicas con decisores hospitalarios. Metodología adaptada al ciclo comercial de farma. Entrenamos la escucha estratégica, la reformulación y preguntas de alto impacto sobre casos clínicos reales del propio equipo.</p>
+    </div>
+    <div class="case">
+      <div class="case-top">
+        <div class="case-sector-tag" id="case2_tag">Tecnología B2B</div>
+        <div><div class="case-num">+18%</div><div class="case-num-label" id="case2_nl">avance de pipeline</div></div>
+      </div>
+      <div class="case-divider"></div>
+      <p class="case-body" id="case2_b">Perfil técnico excelente sin capacidad para traducirlo en conversaciones comerciales con decisores de negocio. Programa intensivo de ventas consultivas: gestión del pipeline, generación de proactividad comercial y cierre de alto valor. Resultados en tres meses.</p>
+    </div>
+    <div class="case">
+      <div class="case-top">
+        <div class="case-sector-tag" id="case3_tag">Canal distribución</div>
+        <div><div class="case-num">↑</div><div class="case-num-label" id="case3_nl">pedidos y margen</div></div>
+      </div>
+      <div class="case-divider"></div>
+      <p class="case-body" id="case3_b">Baja activación comercial y competencia basada solo en precio. Programa híbrido: ventas consultivas más liderazgo de canal con seguimiento digital personalizado. Reducción de visitas improductivas e incremento de pedidos repetidos con impacto directo en margen.</p>
+    </div>
+  </div>
+
+
+  <!-- TESTIMONIOS -->
+  <div class="s" style="padding-top:6rem;padding-bottom:6rem;background:var(--navy-dark);">
+    <div class="ey" style="color:rgba(127,168,216,.8);" data-i18n="testi_eyebrow">Lo que dicen nuestros clientes</div>
+    <h2 class="h2" style="color:var(--white);margin-bottom:3.5rem;" id="testi_h2">Resultados que hablan<br>por sí solos</h2>
+    <div class="resp-2col" style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.5px;background:rgba(255,255,255,.06);">
+      <div style="background:rgba(255,255,255,.03);padding:3rem 2.5rem;">
+        <div style="font-family:var(--serif);font-size:3.5rem;color:rgba(127,168,216,.25);line-height:1;margin-bottom:1.25rem;">"</div>
+        <p style="font-size:1.05rem;color:rgba(255,255,255,.75);line-height:1.75;font-weight:300;font-style:italic;margin-bottom:2.5rem;" data-i18n="testi1_q">Tras una larga vida profesional, este entrenamiento es uno de los mejores que he hecho en mi vida. Diferencial.</p>
+        <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;">
+          <div>
+            <div style="font-size:.9rem;font-weight:500;color:var(--white);">Javier Arboleda</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.45);margin-top:.25rem;" data-i18n="testi1_role">Director General · Shyne-Repsol</div>
+          </div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Repsol_logo.svg/120px-Repsol_logo.svg.png" alt="Repsol" style="height:22px;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.4;flex-shrink:0;">
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);padding:3rem 2.5rem;">
+        <div style="font-family:var(--serif);font-size:3.5rem;color:rgba(127,168,216,.25);line-height:1;margin-bottom:1.25rem;">"</div>
+        <p style="font-size:1.05rem;color:rgba(255,255,255,.75);line-height:1.75;font-weight:300;font-style:italic;margin-bottom:2.5rem;" data-i18n="testi2_q">Práctico, al grano, ligado a negocio. Sin duda marcará un antes y un después en nuestra práctica.</p>
+        <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;">
+          <div>
+            <div style="font-size:.9rem;font-weight:500;color:var(--white);" >Ruth Puentedura</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.45);margin-top:.25rem;">Roche</div>
+          </div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Roche_Logo.svg/120px-Roche_Logo.svg.png" alt="Roche" style="height:22px;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.4;flex-shrink:0;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTORES -->
+  <div class="s cream">
+    <div class="ey" id="sectors_eyebrow">Sectores</div>
+    <h2 class="h2" id="sectors_h2">El reto cambia.<br>El objetivo no.</h2>
+    <p class="lead" id="sectors_lead">Trabajamos con equipos de venta en sectores donde la complejidad es alta y el impacto de una buena metodología, máximo.</p>
+    <div class="sectors-wrap">
+      <div class="sector">
+        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=700&q=80&auto=format&fit=crop" alt="Sector farmacéutico">
+        <div class="sector-ov"></div>
+        <div class="sector-info">
+          <div class="sector-name" id="sector1_n">Farmacéutico</div>
+          <div class="sector-desc" id="sector1_d">Equipos técnicos, licitaciones hospitalarias, decisores médicos. Alta complejidad relacional.</div>
+        </div>
+      </div>
+      <div class="sector">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80&auto=format&fit=crop" alt="Sector tecnología">
+        <div class="sector-ov"></div>
+        <div class="sector-info">
+          <div class="sector-name" id="sector2_n">Tecnología</div>
+          <div class="sector-desc" id="sector2_d">Ventas B2B de ciclo largo, canal de distribución y liderazgo técnico-comercial de cuenta.</div>
+        </div>
+      </div>
+      <div class="sector">
+        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700&q=80&auto=format&fit=crop" alt="Sector energía">
+        <div class="sector-ov"></div>
+        <div class="sector-info">
+          <div class="sector-name" id="sector3_n">Energía</div>
+          <div class="sector-desc" id="sector3_d">Entornos regulados, clientes industriales y corporativos con múltiples interlocutores.</div>
+        </div>
+      </div>
+      <div class="sector">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80&auto=format&fit=crop" alt="Servicios profesionales">
+        <div class="sector-ov"></div>
+        <div class="sector-info">
+          <div class="sector-name" id="sector4_n">Servicios profesionales</div>
+          <div class="sector-desc" id="sector4_d">Consultoría y servicios donde el vendedor es parte del producto y la confianza es el primer activo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGOS -->
+  <div class="logos-s">
+    <div class="logos-ey" data-i18n="logos_eyebrow">Empresas que confían en SAI</div>
+    <div class="logos-grid">
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Bayer_logo.svg/240px-Bayer_logo.svg.png" alt="Bayer" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Bayer</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Janssen_Pharmaceutica_logo.svg/240px-Janssen_Pharmaceutica_logo.svg.png" alt="Janssen" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Janssen</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Roche_Logo.svg/240px-Roche_Logo.svg.png" alt="Roche" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Roche</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/AstraZeneca_logo.svg/240px-AstraZeneca_logo.svg.png" alt="AstraZeneca" onerror="this.style.display='none';this.parentNode.innerHTML='<span>AstraZeneca</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Merck_Logo.svg/240px-Merck_Logo.svg.png" alt="Merck" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Merck</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Takeda_Logo.svg/240px-Takeda_Logo.svg.png" alt="Takeda" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Takeda</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Repsol_logo.svg/240px-Repsol_logo.svg.png" alt="Repsol" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Repsol</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/CBRE_Group_logo.svg/240px-CBRE_Group_logo.svg.png" alt="CBRE" onerror="this.style.display='none';this.parentNode.innerHTML='<span>CBRE</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Regeneron_logo.svg/240px-Regeneron_logo.svg.png" alt="Regeneron" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Regeneron</span>'"></div>
+      <div class="logo-cell"><span>Ferrer</span></div>
+      <div class="logo-cell"><span>Ordesa</span></div>
+      <div class="logo-cell"><span>Cantabria Labs</span></div>
+      <div class="logo-cell"><span>Daiichi&#8209;Sankyo</span></div>
+      <div class="logo-cell"><span>Thea</span></div>
+      <div class="logo-cell"><span>Taisa</span></div>
+      <div class="logo-cell"><span>SEG Automotive</span></div>
+      <div class="logo-cell"><span>Axpo</span></div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gal3">
+    <div class="gal3-item tall" style="grid-row:span 2;">
+      <img src="https://images.unsplash.com/photo-1664575602276-acd073f104c1?w=800&q=85&auto=format&fit=crop" alt="Negociación comercial de alto nivel">
+    </div>
+    <div class="gal3-item">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=85&auto=format&fit=crop" alt="Comunicación persuasiva en ventas">
+    </div>
+    <div class="gal3-item">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=85&auto=format&fit=crop" alt="Influencia y confianza">
+    </div>
+    <div class="gal3-item">
+      <img src="https://images.unsplash.com/photo-1553484771-371a605b060b?w=700&q=85&auto=format&fit=crop" alt="Resultados y cierre comercial">
+    </div>
+    <div class="gal3-item">
+      <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=700&q=85&auto=format&fit=crop" alt="Persuasión y liderazgo comercial">
+    </div>
+  </div>
+
+  <!-- BLOG PREVIEW -->
+  <div class="s" style="background:var(--white);">
+    <div class="ey" id="blog_eyebrow">Blog</div>
+    <h2 class="h2" id="blog_h2">El blog de ventas definitivo</h2>
+    <p class="lead" id="blog_lead">Ideas y herramientas para reenfocar tu forma de vender. Sin postureo. Solo cosas que te van a servir mañana en una conversación con un cliente.</p>
+  </div>
+  <div style="margin-top:-4rem;">
+    <div class="blog-hero-img" onclick="show('blog')" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1600&q=85&auto=format&fit=crop" alt="Blog SAI">
+      <div class="blog-hero-img-ov"></div>
+      <div class="blog-hero-content">
+        <div class="blog-hero-tag" id="blog1_tag">Técnica comercial</div>
+        <div class="blog-hero-title" id="blog1_t">Cómo superar objeciones que aparecen cuando ya creías tener el cierre</div>
+        <div class="blog-hero-excerpt" id="blog1_exc">Justo cuando piensas que estás a punto de cerrar, aparece la objeción. No es el momento de rendirse. Es el momento en que los mejores marcan la diferencia.</div>
+      </div>
+    </div>
+    <div class="blog-small">
+      <div class="bpost" onclick="show('blog')">
+        <div class="bpost-tag" id="bp2_tag">Sector farma</div>
+        <div class="bpost-title" id="bp2_t">Licitaciones hospitalarias: la estrategia que marca la diferencia</div>
+        <div class="bpost-exc" id="blog2_exc">En el sector sanitario, las licitaciones son el principal mecanismo de adquisición. Esto es lo que separa a los que ganan.</div>
+        <div class="bpost-meta"><span>SAI Editorial</span><span>4 min</span></div>
+      </div>
+      <div class="bpost" onclick="show('blog')">
+        <div class="bpost-tag">Mentalidad</div>
+        <div class="bpost-title">Ser comercial hoy: por qué los mejores nunca paran de aprender</div>
+        <div class="bpost-exc">Competencia feroz, clientes exigentes, mercados en cambio. ¿Cómo lo afrontan los que ganan?</div>
+        <div class="bpost-meta"><span>SAI Editorial</span><span>6 min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="fw-img" style="height:400px;">
+    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1800&q=85&auto=format&fit=crop" alt="Contactar SAI">
+    <div class="fw-img-ov" style="background:linear-gradient(to right,rgba(15,35,71,.92) 0%,rgba(15,35,71,.6) 60%,rgba(15,35,71,.3) 100%);"></div>
+    <div class="fw-img-txt" style="align-items:center;">
+      <div>
+        <div class="fw-quote" style="font-size:clamp(1.6rem,3vw,2.6rem);margin-bottom:2rem;" data-i18n="fw_cta_q">¿Listo para que tu equipo venda con criterio?</div>
+        <a href="#" class="btn-white" onclick="show('contacto')" data-i18n="fw_cta_btn">Hablemos de tu equipo →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fg">
+      <div><div class="fl"><img src="logo-horizontal.png" alt="SAI — Sales Augmented Intelligence" style="height:44px;width:auto;object-fit:contain;display:block;margin-bottom:.5rem;"></div><div class="ft"><span class="footer-tagline-t">Formación comercial de alto impacto para equipos de ventas que quieren resultados medibles — no un curso más.</span></div></div>
+      <div><div class="fct footer-col1-t">Servicios</div><ul class="flinks"><li><a onclick="show('servicios')" class="footer-svc1-t">Formación en ventas</a></li><li><a onclick="show('servicios')" class="footer-svc2-t">Consultoría comercial</a></li></ul></div>
+      <div><div class="fct footer-col2-t">Empresa</div><ul class="flinks"><li><a onclick="show('nosotros')" class="footer-about-t">Quiénes somos</a></li><li><a onclick="show('blog')" class="footer-blog-t">Blog</a></li><li><a onclick="show('contacto')" class="footer-nav-contact-t">Contacto</a></li></ul></div>
+      <div><div class="fct footer-col3-t">Sectores</div><ul class="flinks"><li><a class="footer-s1-t">Farmacéutico</a></li><li><a class="footer-s2-t">Tecnología</a></li><li><a class="footer-s3-t">Energía</a></li><li><a class="footer-s4-t">Servicios profesionales</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© 2025 SAI — Sales AI Intelligence</span><span>salesaintelligence.com</span></div>
+  </footer>
+</div>
+
+
+<!-- ══════════ SERVICIOS ══════════ -->
+<div id="page-servicios" class="page">
+  <div class="svc-hero">
+    <div style="margin-bottom:2.5rem;"><img src="logo-horizontal.png" alt="SAI" style="height:40px;width:auto;object-fit:contain;"></div>
+    <div class="ey" style="color:rgba(127,168,216,.8);" id="svcp_eyebrow">Servicios</div>
+    <h1 class="svc-hero-h1" id="svcp_h1">Lo que <em>realmente</em><br>transformamos</h1>
+    <p class="svc-hero-p" id="svcp_p">No ofrecemos soluciones estándar. Escuchamos, entendemos tu contexto y desde ahí diseñamos una intervención con impacto real: en la forma de vender, en la actitud del equipo y en los resultados.</p>
+  </div>
+
+  <div class="gal2">
+    <div class="gal2-item"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&q=85&auto=format&fit=crop" alt="Formación de ventas"></div>
+    <div class="gal2-item"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=900&q=85&auto=format&fit=crop" alt="Consultoría comercial"></div>
+  </div>
+
+  <div class="svc-detail">
+    <div><div class="svc-dn">01</div></div>
+    <div>
+      <div class="svc-dt" id="svc1p_t">Formación en ventas</div>
+      <p class="svc-db" id="svc1p_b1">En esta vida vendes tú o te venden a ti. Nuestra formación no es un manual. Es una experiencia práctica y estructurada pensada para gente real que vende en mercados reales. Sin paja. Sin trucos. Solo lo que funciona.</p>
+      <p class="svc-db" id="svc1p_b2">El objetivo: adquirir las competencias de las principales habilidades que debe poseer un vendedor diferencial en la actualidad.</p>
+      <ul class="sdl">
+        <li id="svc1p_li1">Escuchar con intención y hablar con propósito en cada interacción</li>
+        <li id="svc1p_li2">Detectar lo que el cliente realmente necesita, aunque no lo diga</li>
+        <li id="svc1p_li3">Convertir cada objeción en una oportunidad para profundizar</li>
+        <li id="svc1p_li4">Interiorizar un modelo de preparación eficiente que agilice la visita</li>
+        <li id="svc1p_li5">Cobrar consciencia del valor único y diferencial de tu propuesta</li>
+        <li id="svc1p_li6">Construir un discurso que no suene a copia y que mueva a la acción</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Casos reales del equipo</span><span class="tag">Ejercicios grabados</span><span class="tag">Feedback estructurado</span>
+        <span class="tag">Ventas consultivas</span><span class="tag">Gestión de objeciones</span><span class="tag">Presencial + Digital</span>
+      </div>
+      <div style="margin-top:2rem;"><a href="#" class="btn-primary" style="background:var(--navy);color:var(--white);padding:.9rem 2rem;font-size:.875rem;font-weight:500;border:none;cursor:pointer;text-decoration:none;display:inline-block;" onclick="show('contacto')" id="svc1p_cta">Solicitar programa</a></div>
+    </div>
+  </div>
+
+  <div class="fw-img" style="height:400px;">
+    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&q=85&auto=format&fit=crop" alt="Formación práctica">
+    <div class="fw-img-ov" style="background:rgba(15,35,71,.6);"></div>
+    <div class="fw-img-txt">
+      <div class="fw-quote" style="font-size:clamp(1.4rem,2.5vw,2rem);" data-i18n="fw_quote2">"No formamos para que el equipo tenga una buena sensación. Formamos para que los resultados sean visibles."</div>
+    </div>
+  </div>
+
+  <div class="svc-detail">
+    <div><div class="svc-dn">02</div></div>
+    <div>
+      <div class="svc-dt" id="svc2p_t">Consultoría comercial</div>
+      <p class="svc-db" id="svc2p_b1">Establecemos estrategias de venta a medida de cada negocio, siempre desde la perspectiva del mensaje comercial y su implementación por las fuerzas de venta.</p>
+      <p class="svc-db" id="svc2p_b2">Trabajamos en estrecha colaboración con nuestros clientes para entender sus objetivos, desafíos y visión a largo plazo. Buscamos un enfoque personalizado en el que desarrollamos estrategias que incorporen ventajas competitivas sostenibles.</p>
+      <ul class="sdl">
+        <li id="svc2p_li1">Diagnóstico completo del proceso comercial actual</li>
+        <li id="svc2p_li2">Diseño e implementación de la estrategia de venta a medida</li>
+        <li id="svc2p_li3">Fortalecimiento del mensaje de valor diferencial</li>
+        <li id="svc2p_li4">Liderazgo de canal y gestión de distribuidores</li>
+        <li id="svc2p_li5">Key Account Management en entornos complejos</li>
+        <li id="svc2p_li6">Seguimiento y medición de impacto</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Diagnóstico comercial</span><span class="tag">Estrategia a medida</span><span class="tag">KAM</span>
+        <span class="tag">Canal de distribución</span><span class="tag">Farma · Tech · Energía</span>
+      </div>
+      <div style="margin-top:2rem;"><a href="#" class="btn-primary" style="background:var(--navy);color:var(--white);padding:.9rem 2rem;font-size:.875rem;font-weight:500;border:none;cursor:pointer;text-decoration:none;display:inline-block;" onclick="show('contacto')" id="svc2p_cta">Hablar con un consultor</a></div>
+    </div>
+  </div>
+
+
+  <!-- TESTIMONIOS COMPACT -->
+  <div style="background:var(--navy-dark);padding:5rem 3.5rem;">
+    <div class="ey" style="color:rgba(127,168,216,.7);">Lo que dicen nuestros clientes</div>
+    <div class="resp-2col" style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.5px;background:rgba(255,255,255,.06);margin-top:2.5rem;">
+      <div style="background:rgba(255,255,255,.03);padding:2.5rem 2rem;">
+        <div style="font-family:var(--serif);font-size:3rem;color:rgba(127,168,216,.25);line-height:1;margin-bottom:1rem;">"</div>
+        <p style="font-size:.95rem;color:rgba(255,255,255,.7);line-height:1.75;font-weight:300;font-style:italic;margin-bottom:2rem;" data-i18n="testi1_q">Tras una larga vida profesional, este entrenamiento es uno de los mejores que he hecho en mi vida. Diferencial.</p>
+        <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+          <div>
+            <div style="font-size:.85rem;font-weight:500;color:var(--white);">Javier Arboleda</div>
+            <div style="font-size:.78rem;color:rgba(255,255,255,.4);margin-top:.2rem;" data-i18n="testi1_role">Director General · Shyne-Repsol</div>
+          </div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Repsol_logo.svg/120px-Repsol_logo.svg.png" alt="Repsol" style="height:20px;width:auto;filter:brightness(0) invert(1);opacity:.35;flex-shrink:0;">
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);padding:2.5rem 2rem;">
+        <div style="font-family:var(--serif);font-size:3rem;color:rgba(127,168,216,.25);line-height:1;margin-bottom:1rem;">"</div>
+        <p style="font-size:.95rem;color:rgba(255,255,255,.7);line-height:1.75;font-weight:300;font-style:italic;margin-bottom:2rem;" data-i18n="testi2_q">Práctico, al grano, ligado a negocio. Sin duda marcará un antes y un después en nuestra práctica.</p>
+        <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+          <div>
+            <div style="font-size:.85rem;font-weight:500;color:var(--white);" >Ruth Puentedura</div>
+            <div style="font-size:.78rem;color:rgba(255,255,255,.4);margin-top:.2rem;">Roche</div>
+          </div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Roche_Logo.svg/120px-Roche_Logo.svg.png" alt="Roche" style="height:20px;width:auto;filter:brightness(0) invert(1);opacity:.35;flex-shrink:0;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logos en servicios -->
+  <div class="logos-s">
+    <div class="logos-ey" id="logos_eyebrow2">Clientes que confían en SAI</div>
+    <div class="logos-grid">
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Bayer_logo.svg/240px-Bayer_logo.svg.png" alt="Bayer" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Bayer</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Janssen_Pharmaceutica_logo.svg/240px-Janssen_Pharmaceutica_logo.svg.png" alt="Janssen" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Janssen</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Roche_Logo.svg/240px-Roche_Logo.svg.png" alt="Roche" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Roche</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/AstraZeneca_logo.svg/240px-AstraZeneca_logo.svg.png" alt="AstraZeneca" onerror="this.style.display='none';this.parentNode.innerHTML='<span>AstraZeneca</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Merck_Logo.svg/240px-Merck_Logo.svg.png" alt="Merck" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Merck</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Takeda_Logo.svg/240px-Takeda_Logo.svg.png" alt="Takeda" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Takeda</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Repsol_logo.svg/240px-Repsol_logo.svg.png" alt="Repsol" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Repsol</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/CBRE_Group_logo.svg/240px-CBRE_Group_logo.svg.png" alt="CBRE" onerror="this.style.display='none';this.parentNode.innerHTML='<span>CBRE</span>'"></div>
+      <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Regeneron_logo.svg/240px-Regeneron_logo.svg.png" alt="Regeneron" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Regeneron</span>'"></div>
+      <div class="logo-cell"><span>Ferrer</span></div>
+      <div class="logo-cell"><span>Ordesa</span></div>
+      <div class="logo-cell"><span>Cantabria Labs</span></div>
+      <div class="logo-cell"><span>Daiichi&#8209;Sankyo</span></div>
+      <div class="logo-cell"><span>Thea</span></div>
+      <div class="logo-cell"><span>Taisa</span></div>
+      <div class="logo-cell"><span>SEG Automotive</span></div>
+      <div class="logo-cell"><span>Axpo</span></div>
+    </div>
+  </div>
+
+  <!-- Casos -->
+  <div class="s cream" style="padding-bottom:0;">
+    <div class="ey" id="cases_eyebrow2">Casos de éxito</div>
+    <h2 class="h2" id="cases_h2b">Lo que dicen los números</h2>
+  </div>
+  <div class="cases" style="margin-bottom:0;">
+    <div class="case"><div class="case-top"><div class="case-sector-tag" id="case1_tag_b">Farmacéutico</div><div><div class="case-num">+27%</div><div class="case-num-label">calidad interacciones</div></div></div><div class="case-divider"></div><p class="case-body">Metodología adaptada al ciclo de farma. Escucha estratégica, reformulación y preguntas de alto impacto sobre casos clínicos reales. Medido por los propios clientes de nuestro cliente.</p></div>
+    <div class="case"><div class="case-top"><div class="case-sector-tag" id="case2_tag_b">Tecnología B2B</div><div><div class="case-num">+18%</div><div class="case-num-label">avance de pipeline</div></div></div><div class="case-divider"></div><p class="case-body">Programa intensivo de ventas consultivas. Gestión de pipeline, proactividad comercial y cierre de oportunidades de alto valor. Resultados en tres meses.</p></div>
+    <div class="case"><div class="case-top"><div class="case-sector-tag" id="case3_tag_b">Canal distribución</div><div><div class="case-num">↑</div><div class="case-num-label">pedidos y margen</div></div></div><div class="case-divider"></div><p class="case-body">Programa híbrido: ventas consultivas más liderazgo de canal con seguimiento digital. Reducción de visitas improductivas e impacto directo en margen.</p></div>
+  </div>
+
+  <footer>
+    <div class="fg">
+      <div><div class="fl"><img src="logo-horizontal.png" alt="SAI — Sales Augmented Intelligence" style="height:44px;width:auto;object-fit:contain;display:block;margin-bottom:.5rem;"></div><div class="ft">Formación comercial de alto impacto para equipos que quieren resultados medibles.</div></div>
+      <div><div class="fct footer-col1-t">Servicios</div><ul class="flinks"><li><a onclick="show('servicios')" class="footer-svc1-t">Formación en ventas</a></li><li><a onclick="show('servicios')" class="footer-svc2-t">Consultoría comercial</a></li></ul></div>
+      <div><div class="fct footer-col2-t">Empresa</div><ul class="flinks"><li><a onclick="show('nosotros')" class="footer-about-t">Quiénes somos</a></li><li><a onclick="show('blog')" class="footer-blog-t">Blog</a></li><li><a onclick="show('contacto')" class="footer-nav-contact-t">Contacto</a></li></ul></div>
+      <div></div>
+    </div>
+    <div class="fb"><span>© 2025 SAI — Sales AI Intelligence</span><span>salesaintelligence.com</span></div>
+  </footer>
+</div>
+
+
+<!-- ══════════ NOSOTROS ══════════ -->
+<div id="page-nosotros" class="page">
+
+  <div class="about-pg-hero">
+    <div style="margin-bottom:2rem;"><img src="logo-horizontal.png" alt="SAI" style="height:40px;width:auto;object-fit:contain;mix-blend-mode:multiply;"></div>
+    <div class="ey" id="about_pg_eyebrow">Quiénes somos</div>
+    <h1 class="about-pg-h1" id="about_pg_h1">25 años transformando<br>equipos comerciales</h1>
+    <p class="lead" style="max-width:60ch;" id="about_pg_p1">Vivimos en una era de cambio constante. En SAI creemos que el sector de ventas no debería quedarse atrás. Nos apasiona potenciar a los equipos con las herramientas que necesitan para destacar en este paisaje competitivo.</p>
+    <p class="lead" style="max-width:60ch;" id="about_pg_p2">El éxito en ventas no se trata solo de cerrar un trato, sino de construir relaciones duraderas. Nuestro compromiso es con el futuro de las ventas — impulsado por la inteligencia, la eficacia y la auténtica conexión humana.</p>
+  </div>
+
+  <div class="fw-img">
+    <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=1800&q=90&auto=format&fit=crop" alt="Equipo SAI">
+    <div class="fw-img-ov" style="background:linear-gradient(to right,rgba(15,35,71,.8) 0%,rgba(15,35,71,.3) 60%,transparent 100%);"></div>
+    <div class="fw-img-txt">
+      <div class="fw-quote" data-i18n="fw_quote3">"Somos profesionales de la venta. Nos dedicamos a vender en nuestro día a día."</div>
+    </div>
+  </div>
+
+  <div class="s">
+    <div class="ey" id="team_eyebrow">El equipo</div>
+    <h2 class="h2" id="team_h2">Las personas detrás de SAI</h2>
+    <div class="team-grid">
+      <div class="tcard">
+        <div class="tcard-name" id="team1_name">Jacobo Ducay</div>
+        <div class="tcard-role" id="team1_role">Fundadores · Desarrollo comercial</div>
+        <div class="tcard-bio" id="team1_bio">25 años de experiencia en ventas reales — no de PowerPoint. Responsables de la metodología de desarrollo de fuerzas comerciales que es la base de todos los programas SAI. Hemos trabajado con empresas de primer nivel en farma, tecnología, energía y servicios profesionales. No paramos de adaptar nuestro contenido a las estrategias de venta modernas.</div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-name" id="team2_name">Red de colaboradores</div>
+        <div class="tcard-role" id="team2_role">Especialistas por sector</div>
+        <div class="tcard-bio" id="team2_bio">Contamos con una red de consultores especializados en los sectores donde trabajamos. Cada proyecto incorpora el perfil más adecuado para el sector y el reto concreto del cliente. Porque la profundidad sectorial es parte de nuestra propuesta de valor — no un extra.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gal2">
+    <div class="gal2-item"><img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=900&q=85&auto=format&fit=crop" alt="Sesión coaching comercial"></div>
+    <div class="gal2-item"><img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=900&q=85&auto=format&fit=crop" alt="Workshop ventas"></div>
+  </div>
+
+  <div class="s dark">
+    <div class="ey" id="vals_eyebrow">Nuestra forma de hacer</div>
+    <h2 class="h2">Lo que nos define</h2>
+    <div class="vals">
+      <div class="val"><div class="val-t" id="val1_t">Sin plantillas</div><div class="val-d" id="val1_d">Cada programa parte de escuchar tu contexto — el sector, el equipo, el ciclo de venta. Desde ahí diseñamos. Nunca al revés.</div></div>
+      <div class="val"><div class="val-t" id="val2_t">Impacto medible</div><div class="val-d" id="val2_d">No trabajamos para que el equipo tenga una buena sensación. Trabajamos para que los resultados sean visibles y cuantificables.</div></div>
+      <div class="val"><div class="val-t" id="val3_t">Adaptabilidad</div><div class="val-d" id="val3_d">Cada sector, equipo y ciclo comercial es distinto. Nuestra metodología se adapta al contexto — nunca al revés.</div></div>
+      <div class="val"><div class="val-t" id="val4_t">Relaciones, no transacciones</div><div class="val-d" id="val4_d">El éxito en ventas se trata de construir relaciones duraderas. Nuestra metodología lo refleja en cada programa.</div></div>
+      <div class="val"><div class="val-t" id="val5_t">Experiencia real</div><div class="val-d" id="val5_d">Todo lo que enseñamos viene de haber estado en el terreno. Los casos que usamos son reales. Las objeciones también.</div></div>
+      <div class="val"><div class="val-t" id="val6_t">Continuidad</div><div class="val-d" id="val6_d">El aprendizaje no termina el último día de sesión. El seguimiento asegura que el cambio sea estructural y duradero.</div></div>
+    </div>
+  </div>
+
+  <div class="s cream">
+    <div class="ey" id="sectors_eyebrow2">Sectores</div>
+    <h2 class="h2" id="sectors_h2b">Dónde trabajamos</h2>
+    <div class="sectors-wrap">
+      <div class="sector"><img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=700&q=80&auto=format&fit=crop" alt="Farmacéutico"><div class="sector-ov"></div><div class="sector-info"><div class="sector-name" id="sector1_n_b">Farmacéutico</div><div class="sector-desc" id="sector1_d_b">Licitaciones hospitalarias, decisores médicos. Alta complejidad relacional.</div></div></div>
+      <div class="sector"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80&auto=format&fit=crop" alt="Tecnología"><div class="sector-ov"></div><div class="sector-info"><div class="sector-name" id="sector2_n_b">Tecnología</div><div class="sector-desc" id="sector2_d_b">B2B de ciclo largo, canal de distribución y liderazgo técnico-comercial.</div></div></div>
+      <div class="sector"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700&q=80&auto=format&fit=crop" alt="Energía"><div class="sector-ov"></div><div class="sector-info"><div class="sector-name" id="sector3_n_b">Energía</div><div class="sector-desc" id="sector3_d_b">Entornos regulados, clientes industriales y corporativos.</div></div></div>
+      <div class="sector"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80&auto=format&fit=crop" alt="Servicios"><div class="sector-ov"></div><div class="sector-info"><div class="sector-name" id="sector4_n_b">Servicios profesionales</div><div class="sector-desc" id="sector4_d_b">Donde el vendedor es parte del producto y la confianza es el primer activo.</div></div></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fg">
+      <div><div class="fl"><img src="logo-horizontal.png" alt="SAI — Sales Augmented Intelligence" style="height:44px;width:auto;object-fit:contain;display:block;margin-bottom:.5rem;"></div><div class="ft">Formación comercial de alto impacto para equipos que quieren resultados medibles.</div></div>
+      <div><div class="fct footer-col1-t">Servicios</div><ul class="flinks"><li><a onclick="show('servicios')" class="footer-svc1-t">Formación en ventas</a></li><li><a onclick="show('servicios')" class="footer-svc2-t">Consultoría</a></li></ul></div>
+      <div><div class="fct footer-col2-t">Empresa</div><ul class="flinks"><li><a onclick="show('nosotros')" class="footer-about-t">Quiénes somos</a></li><li><a onclick="show('blog')" class="footer-blog-t">Blog</a></li><li><a onclick="show('contacto')" class="footer-nav-contact-t">Contacto</a></li></ul></div>
+      <div></div>
+    </div>
+    <div class="fb"><span>© 2025 SAI — Sales AI Intelligence</span><span>salesaintelligence.com</span></div>
+  </footer>
+</div>
+
+
+<!-- ══════════ BLOG ══════════ -->
+<div id="page-blog" class="page">
+  <div style="padding-top:68px;background:var(--white);padding:8rem 3.5rem 3rem;" class="blog-page-header">
+    <div style="margin-bottom:2rem;"><img src="logo-horizontal.png" alt="SAI" style="height:38px;width:auto;object-fit:contain;mix-blend-mode:multiply;"></div>
+    <div class="ey" id="blogp_eyebrow">Blog</div>
+    <h1 id="blogp_h1" style="font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.2rem);letter-spacing:-.04em;line-height:1.05;margin-bottom:1rem;">El blog de ventas definitivo</h1>
+    <p class="lead" id="blogp_lead">Ideas, consejos y herramientas para reenfocar tu forma de vender. Sin postureo, sin fórmulas mágicas.</p>
+  </div>
+  <div class="resp-3col" style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 3.5rem 5rem;">
+    <div class="bpost" style="border:1px solid var(--gray-1);"><div class="bpost-tag">Técnica comercial</div><div class="bpost-title">Cómo superar objeciones que aparecen cuando ya creías tener el cierre</div><div class="bpost-exc">Justo cuando piensas que estás a punto de cerrar, aparece la objeción. No es el momento de rendirse. Es el momento en que los mejores marcan la diferencia.</div><div class="bpost-meta"><span>SAI Editorial</span><span>5 min</span></div></div>
+    <div class="bpost" style="border:1px solid var(--gray-1);"><div class="bpost-tag">Sector farma</div><div class="bpost-title">Licitaciones hospitalarias: la estrategia comercial que marca la diferencia</div><div class="bpost-exc">En el sector sanitario las licitaciones son el principal mecanismo de adquisición. Esto es lo que separa a los que ganan.</div><div class="bpost-meta"><span>SAI Editorial</span><span>4 min</span></div></div>
+    <div class="bpost" style="border:1px solid var(--gray-1);"><div class="bpost-tag">Mentalidad</div><div class="bpost-title">Ser comercial hoy: retos, presión y por qué los mejores nunca paran</div><div class="bpost-exc" id="blog3_exc">Competencia feroz, clientes exigentes, mercados en cambio constante. Así lo afrontan los que ganan.</div><div class="bpost-meta"><span>SAI Editorial</span><span>6 min</span></div></div>
+    <div class="bpost" style="border:1px solid var(--gray-1);"><div class="bpost-tag" id="bp4_tag">Proceso de venta</div><div class="bpost-title" id="bp4_t">Por qué la venta es un proceso: cada visita te acerca al resultado</div><div class="bpost-exc" id="bp4_exc">El error más común es ver cada visita como un evento aislado. Esta perspectiva lo cambia todo.</div><div class="bpost-meta"><span>SAI Editorial</span><span>4 min</span></div></div>
+    <div class="bpost" style="border:1px solid var(--gray-1);"><div class="bpost-tag" id="bp5_tag">Farma · B2B</div><div class="bpost-title" id="bp5_t">Cómo hablar con una dirección médica sin sonar a visita comercial</div><div class="bpost-exc" id="bp5_exc">Escucha estratégica y preguntas de alto impacto son las herramientas que marcan la diferencia.</div><div class="bpost-meta"><span>SAI Editorial</span><span>5 min</span></div></div>
+    <div class="bpost" style="border:1px solid var(--gray-1);"><div class="bpost-tag" id="bp6_tag">Desarrollo comercial</div><div class="bpost-title" id="bp6_t">Cómo construir un equipo que no dependa del talento individual</div><div class="bpost-exc" id="bp6_exc">Los mejores equipos comerciales tienen algo en común: un método compartido. Así se construye.</div><div class="bpost-meta"><span>SAI Editorial</span><span>7 min</span></div></div>
+  </div>
+  <footer>
+    <div class="fg">
+      <div><div class="fl"><img src="logo-horizontal.png" alt="SAI — Sales Augmented Intelligence" style="height:44px;width:auto;object-fit:contain;display:block;margin-bottom:.5rem;"></div><div class="ft">Formación comercial de alto impacto para equipos que quieren resultados medibles.</div></div>
+      <div><div class="fct footer-col1-t">Servicios</div><ul class="flinks"><li><a onclick="show('servicios')" class="footer-svc1-t">Formación</a></li><li><a onclick="show('servicios')" class="footer-svc2-t">Consultoría</a></li></ul></div>
+      <div><div class="fct footer-col2-t">Empresa</div><ul class="flinks"><li><a onclick="show('nosotros')" class="footer-about-t">Nosotros</a></li><li><a onclick="show('blog')" class="footer-blog-t">Blog</a></li><li><a onclick="show('contacto')" class="footer-nav-contact-t">Contacto</a></li></ul></div>
+      <div></div>
+    </div>
+    <div class="fb"><span>© 2025 SAI — Sales AI Intelligence</span><span>salesaintelligence.com</span></div>
+  </footer>
+</div>
+
+
+<!-- ══════════ CONTACTO ══════════ -->
+<div id="page-contacto" class="page">
+  <div class="contact-hero">
+    <div>
+      <div style="margin-bottom:2.5rem;"><img src="logo-horizontal.png" alt="SAI" style="height:40px;width:auto;object-fit:contain;"></div>
+      <div class="ey" style="color:rgba(127,168,216,.7);margin-bottom:1.5rem;" id="contact_eyebrow">Contacto</div>
+      <h1 class="contact-h1" id="contact_h1_t">Hablemos<br>de tu<br>equipo</h1>
+    </div>
+  </div>
+
+  <div class="s">
+    <div class="contact-grid">
+      <div style="display:flex;flex-direction:column;gap:2.5rem;">
+        <div><div class="cinfo-l" id="contact_email_l">Email</div><div class="cinfo-v"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="90f8fffcf1d0e3f1fcf5e3f1f9fee4f5fcfcf9f7f5fef3f5bef3fffd">[email&#160;protected]</a></div></div>
+        <div><div class="cinfo-l" id="contact_web_l">Web</div><div class="cinfo-v">salesaintelligence.com</div></div>
+        <div><div class="cinfo-l" id="contact_svcs_l">Servicios</div><div class="cinfo-v" style="line-height:2;" id="contact_svcs_v">Formación en ventas · Consultoría comercial</div></div>
+        <div><div class="cinfo-l" id="contact_sectors_l">Sectores</div><div class="cinfo-v" style="line-height:2;" id="contact_sectors_v">Farmacéutico · Tecnología · Energía · Servicios profesionales</div></div>
+        <div><div class="cinfo-l" id="contact_presence_l">Presencia</div><div class="cinfo-v" id="contact_presence_v">España e Iberoamérica</div></div>
+        <div style="padding:1.75rem;background:var(--cream);border-left:3px solid var(--navy);">
+          <p style="font-size:.9rem;color:var(--gray-4);line-height:1.75;font-weight:300;font-style:italic;" id="contact_quote_t">"No ofrecemos soluciones estándar. Escuchamos. Entendemos tu contexto. Y desde ahí, diseñamos una intervención que tenga impacto real."</p>
+        </div>
+      </div>
+      <form class="cf" onsubmit="handleForm(event)">
+        <div class="fr">
+          <div class="ff"><label id="lbl_name">Nombre</label><input type="text" id="inp_name" placeholder="Tu nombre"></div>
+          <div class="ff"><label id="lbl_company">Empresa</label><input type="text" id="inp_company" placeholder="Tu empresa"></div>
+        </div>
+        <div class="ff"><label id="lbl_email">Email</label><input type="email" placeholder="tu@empresa.com"></div>
+        <div class="ff"><label id="lbl_sector">Sector</label><select id="sel_sector"><option value="">Selecciona tu sector</option><option>Farmacéutico</option><option>Tecnología</option><option>Energía</option><option>Servicios profesionales</option><option>Otro</option></select></div>
+        <div class="ff"><label id="lbl_svc">¿Qué te interesa?</label><select id="sel_svc"><option value="">Selecciona un servicio</option><option>Formación en ventas</option><option>Consultoría comercial</option><option>Los dos</option><option>Todavía no lo sé</option></select></div>
+        <div class="ff"><label id="lbl_msg">Mensaje</label><textarea rows="5" id="inp_msg" placeholder="Cuéntanos el reto de tu equipo comercial..."></textarea></div>
+        <button type="submit" style="background:var(--navy);color:var(--white);padding:.9rem 2rem;font-family:var(--sans);font-size:.875rem;font-weight:500;border:none;cursor:pointer;align-self:flex-start;transition:background .2s;" onmouseover="this.style.background='#0f2347'" onmouseout="this.style.background='var(--navy)'" data-i18n="form_submit">Enviar mensaje →</button>
+        <div id="form-ok" style="display:none;padding:1.5rem;background:var(--cream);font-size:.9rem;color:var(--gray-4);" data-i18n="form_ok">Mensaje recibido. Te contactamos en menos de 24h.</div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fg">
+      <div><div class="fl"><img src="logo-horizontal.png" alt="SAI — Sales Augmented Intelligence" style="height:44px;width:auto;object-fit:contain;display:block;margin-bottom:.5rem;"></div><div class="ft">Formación comercial de alto impacto para equipos que quieren resultados medibles.</div></div>
+      <div><div class="fct footer-col1-t">Servicios</div><ul class="flinks"><li><a onclick="show('servicios')" class="footer-svc1-t">Formación</a></li><li><a onclick="show('servicios')" class="footer-svc2-t">Consultoría</a></li></ul></div>
+      <div><div class="fct footer-col2-t">Empresa</div><ul class="flinks"><li><a onclick="show('nosotros')" class="footer-about-t">Nosotros</a></li><li><a onclick="show('blog')" class="footer-blog-t">Blog</a></li><li><a onclick="show('contacto')" class="footer-nav-contact-t">Contacto</a></li></ul></div>
+      <div></div>
+    </div>
+    <div class="fb"><span>© 2025 SAI — Sales AI Intelligence</span><span>salesaintelligence.com</span></div>
+  </footer>
+</div>
+
+
+<script>
+const T = {
+  es: {
+    /* NAV */
+    nav_home: "Inicio",
+    nav_services: "Servicios",
+    nav_about: "Nosotros",
+    nav_blog: "Blog",
+    nav_contact: "Contactar",
+
+    /* HERO */
+    hero_eyebrow: "25 años de ventas reales. De las de verdad.",
+    hero_h1: "La sabiduría<br>comercial de<br><em>toda la vida.</em>",
+    hero_desc: "Transformamos la forma en que tu equipo entiende la venta. Sin plantillas. Con criterio. Con resultados medibles.",
+    hero_pill1: "No empezamos por la teoría, empezamos por tu realidad",
+    hero_pill2: "No damos respuestas prefabricadas, enseñamos a hacer preguntas que abren puertas",
+    hero_pill3: "No formamos para entretener, formamos para que tu equipo venda con criterio",
+    hero_btn_services: "Ver servicios",
+    hero_btn_about: "Quiénes somos",
+    hstat1_l: "Calidad de interacciones — sector farma",
+    hstat2_l: "Pipeline B2B tech en 3 meses",
+    hstat3_l: "Años de experiencia comercial real",
+    hstat4_l: "Sectores: farma, tech, energía, servicios",
+
+    /* ABOUT PREVIEW */
+    about_eyebrow: "Por qué SAI",
+    about_h2: "No usamos plantillas.<br>Usamos criterio.",
+    about_p1: "Si tu equipo sigue tirando de argumentos genéricos, si repite discursos que suenan calcados al de la competencia, si nota que los clientes escuchan con una ceja levantada… algo hay que cambiar.",
+    about_p2: "En SAI entendemos que cada empresa, cada sector y cada equipo tiene su propia historia. Diseñamos entrenamientos con casos reales, ejercicios grabados y feedback concreto. Y lo medimos.",
+    pillar1_t: "Escucha con intención",
+    pillar1_d: "Detectar lo que el cliente realmente necesita, aunque no lo diga.",
+    pillar2_t: "Convierte la objeción",
+    pillar2_d: "Cada objeción es una oportunidad para profundizar. No para rebatir.",
+    pillar3_t: "Habla con propósito",
+    pillar3_d: "Un discurso que no suene a copia y que de verdad mueva a la acción.",
+    about_cta: "Conocer el equipo",
+    about_quote: "\"Vender ya no va de empujar. Va de comprender, conversar y generar confianza.\"",
+    about_author_role: "+25 años de experiencia en desarrollo comercial",
+
+    /* SERVICES PREVIEW */
+    svcs_eyebrow: "Servicios",
+    svcs_h2: "Lo que hacemos",
+    svcs_lead: "No ofrecemos soluciones estándar. Escuchamos. Entendemos tu contexto. Diseñamos una intervención que tenga impacto real.",
+    svc1_n: "01",
+    svc1_t: "Formación<br>en ventas",
+    svc1_d: "Una experiencia práctica pensada para gente real que vende en mercados reales. Con casos del propio equipo, ejercicios grabados y feedback concreto. Sin paja. Sin trucos.",
+    svc2_n: "02",
+    svc2_t: "Consultoría<br>comercial",
+    svc2_d: "Estrategias de venta a medida de cada negocio. Trabajamos con nuestros clientes para entender sus objetivos, desafíos y visión a largo plazo — y lo convertimos en resultados.",
+
+    /* PARA QUIEN */
+    pq_eyebrow: "¿Para quién es SAI?",
+    pq_h2: "Si te identificas con alguno<br>de estos perfiles, hablemos",
+    pq1_t: "Directores y jefes de ventas",
+    pq1_d: "Que quieren llevar a su equipo al siguiente nivel y dejar de depender del talento individual.",
+    pq2_t: "Equipos comerciales con perfil técnico",
+    pq2_d: "Que saben mucho del producto pero necesitan mejorar la conversación comercial con decisores de negocio.",
+    pq3_t: "Empresas en sectores complejos",
+    pq3_d: "Farma, tecnología, energía, servicios profesionales. Donde vender exige más que un buen catálogo.",
+    pq4_t: "Organizaciones que ya formaron y no vieron resultados",
+    pq4_d: "Que buscan una metodología que de verdad cambie la forma de vender, no un evento de un día para cumplir el presupuesto.",
+    pq_cta: "Solicitar información →",
+
+    /* FW QUOTE 1 */
+    fw_quote1: "¿O acaso crees que Rafa Nadal llegó a ser campeón leyendo <em>manuales?</em>",
+
+    /* CASES */
+    cases_eyebrow: "Resultados reales",
+    cases_h2: "Impacto medible,<br>no una sensación",
+    cases_lead: "En SAI no hablamos de transformación comercial en abstracto. La vemos en cada cliente que entrena con nosotros.",
+    case1_tag: "Farmacéutico",
+    case1_n: "+27%",
+    case1_nl: "calidad de interacciones",
+    case1_b: "Equipos con perfil técnico y dificultad para generar conversaciones estratégicas con decisores hospitalarios. Metodología adaptada al ciclo comercial de farma. Entrenamos la escucha estratégica, la reformulación y preguntas de alto impacto sobre casos clínicos reales del propio equipo.",
+    case2_tag: "Tecnología B2B",
+    case2_n: "+18%",
+    case2_nl: "avance de pipeline",
+    case2_b: "Perfil técnico excelente sin capacidad para traducirlo en conversaciones comerciales con decisores de negocio. Programa intensivo de ventas consultivas: gestión del pipeline, generación de proactividad comercial y cierre de alto valor. Resultados en tres meses.",
+    case3_tag: "Canal distribución",
+    case3_n: "↑",
+    case3_nl: "pedidos y margen",
+    case3_b: "Baja activación comercial y competencia basada solo en precio. Programa híbrido: ventas consultivas más liderazgo de canal con seguimiento digital. Reducción de visitas improductivas e impacto directo en margen.",
+
+    /* TESTIMONIALS */
+    testi_eyebrow: "Lo que dicen nuestros clientes",
+    testi_h2: "Resultados que hablan<br>por sí solos",
+    testi1_q: "Tras una larga vida profesional, este entrenamiento es uno de los mejores que he hecho en mi vida. Diferencial.",
+    testi1_name: "Javier Arboleda",
+    testi1_role: "Director General · Shyne-Repsol",
+    testi2_q: "Práctico, al grano, ligado a negocio. Sin duda marcará un antes y un después en nuestra práctica.",
+    testi2_name: "Ruth Puentedura",
+    testi2_role: "Roche",
+
+    /* SECTORES */
+    sectors_eyebrow: "Sectores",
+    sectors_h2: "El reto cambia.<br>El objetivo no.",
+    sectors_lead: "Trabajamos con equipos de venta en sectores donde la complejidad es alta y el impacto de una buena metodología, máximo.",
+    sector1_n: "Farmacéutico",
+    sector1_d: "Equipos técnicos, licitaciones hospitalarias, decisores médicos. Alta complejidad relacional.",
+    sector2_n: "Tecnología",
+    sector2_d: "Ventas B2B de ciclo largo, canal de distribución y liderazgo técnico-comercial de cuenta.",
+    sector3_n: "Energía",
+    sector3_d: "Entornos regulados, clientes industriales y corporativos con múltiples interlocutores.",
+    sector4_n: "Servicios profesionales",
+    sector4_d: "Consultoría y servicios donde el vendedor es parte del producto y la confianza es el primer activo.",
+
+    /* LOGOS */
+    logos_eyebrow: "Empresas que confían en SAI",
+
+    /* BLOG PREVIEW */
+    blog_eyebrow: "Blog",
+    blog_h2: "El blog de ventas definitivo",
+    blog_lead: "Ideas y herramientas para reenfocar tu forma de vender. Sin postureo. Solo cosas que te van a servir mañana en una conversación con un cliente.",
+    blog1_tag: "Técnica comercial",
+    blog1_t: "Cómo superar objeciones que aparecen cuando ya creías tener el cierre",
+    blog1_exc: "Justo cuando piensas que estás a punto de cerrar, aparece la objeción. No es el momento de rendirse. Es el momento en que los mejores marcan la diferencia.",
+    blog2_tag: "Sector farma",
+    blog2_t: "Licitaciones hospitalarias: la estrategia que marca la diferencia",
+    blog2_exc: "En el sector sanitario, las licitaciones son el principal mecanismo de adquisición. Esto es lo que separa a los que ganan.",
+    blog3_tag: "Mentalidad",
+    blog3_t: "Ser comercial hoy: por qué los mejores nunca paran de aprender",
+    blog3_exc: "Competencia feroz, clientes exigentes, mercados en cambio constante. Así lo afrontan los que ganan.",
+
+    /* FW CTA */
+    fw_cta_q: "¿Listo para que tu equipo venda con criterio?",
+    fw_cta_btn: "Hablemos de tu equipo →",
+
+    /* FOOTER */
+    footer_tagline: "Formación comercial de alto impacto para equipos de ventas que quieren resultados medibles — no un curso más.",
+    footer_col1: "Servicios",
+    footer_col2: "Empresa",
+    footer_col3: "Sectores",
+    footer_svc1: "Formación en ventas",
+    footer_svc2: "Consultoría comercial",
+    footer_about: "Quiénes somos",
+    footer_blog: "Blog",
+    footer_contact: "Contacto",
+    footer_s1: "Farmacéutico",
+    footer_s2: "Tecnología",
+    footer_s3: "Energía",
+    footer_s4: "Servicios profesionales",
+
+    /* SERVICES PAGE */
+    svcp_eyebrow: "Servicios",
+    svcp_h1: "Lo que <em>realmente</em><br>transformamos",
+    svcp_p: "No ofrecemos soluciones estándar. Escuchamos, entendemos tu contexto y desde ahí diseñamos una intervención con impacto real: en la forma de vender, en la actitud del equipo y en los resultados.",
+    svc1p_t: "Formación en ventas",
+    svc1p_b1: "En esta vida vendes tú o te venden a ti. Nuestra formación no es un manual. Es una experiencia práctica y estructurada pensada para gente real que vende en mercados reales. Sin paja. Sin trucos. Solo lo que funciona.",
+    svc1p_b2: "El objetivo: adquirir las competencias de las principales habilidades que debe poseer un vendedor diferencial en la actualidad.",
+    svc1p_li1: "Escuchar con intención y hablar con propósito en cada interacción",
+    svc1p_li2: "Detectar lo que el cliente realmente necesita, aunque no lo diga",
+    svc1p_li3: "Convertir cada objeción en una oportunidad para profundizar",
+    svc1p_li4: "Interiorizar un modelo de preparación eficiente que agilice la visita",
+    svc1p_li5: "Cobrar consciencia del valor único y diferencial de tu propuesta",
+    svc1p_li6: "Construir un discurso que no suene a copia y que mueva a la acción",
+    svc1p_cta: "Solicitar programa",
+    fw_quote2: "\"No formamos para que el equipo tenga una buena sensación. Formamos para que los resultados sean visibles.\"",
+    svc2p_t: "Consultoría comercial",
+    svc2p_b1: "Establecemos estrategias de venta a medida de cada negocio, siempre desde la perspectiva del mensaje comercial y su implementación por las fuerzas de venta.",
+    svc2p_b2: "Trabajamos en estrecha colaboración con nuestros clientes para entender sus objetivos, desafíos y visión a largo plazo. Buscamos un enfoque personalizado en el que desarrollamos estrategias que incorporen ventajas competitivas sostenibles.",
+    svc2p_li1: "Diagnóstico completo del proceso comercial actual",
+    svc2p_li2: "Diseño e implementación de la estrategia de venta a medida",
+    svc2p_li3: "Fortalecimiento del mensaje de valor diferencial",
+    svc2p_li4: "Liderazgo de canal y gestión de distribuidores",
+    svc2p_li5: "Key Account Management en entornos complejos",
+    svc2p_li6: "Seguimiento y medición de impacto",
+    svc2p_cta: "Hablar con un consultor",
+    logos_eyebrow2: "Clientes que confían en SAI",
+    cases_eyebrow2: "Casos de éxito",
+    cases_h2b: "Lo que dicen los números",
+
+    /* NOSOTROS */
+    about_pg_eyebrow: "Quiénes somos",
+    about_pg_h1: "25 años transformando<br>equipos comerciales",
+    about_pg_p1: "Vivimos en una era de cambio constante. En SAI creemos que el sector de ventas no debería quedarse atrás. Nos apasiona potenciar a los equipos con las herramientas que necesitan para destacar en este paisaje competitivo.",
+    about_pg_p2: "El éxito en ventas no se trata solo de cerrar un trato, sino de construir relaciones duraderas. Nuestro compromiso es con el futuro de las ventas — impulsado por la inteligencia, la eficacia y la auténtica conexión humana.",
+    fw_quote3: "\"Somos profesionales de la venta. Nos dedicamos a vender en nuestro día a día.\"",
+    team_eyebrow: "El equipo",
+    team_h2: "Las personas detrás de SAI",
+    team1_name: "Jacobo Ducay",
+    team1_role: "Fundadores · Desarrollo comercial",
+    team1_bio: "25 años de experiencia en ventas reales — no de PowerPoint. Responsables de la metodología de desarrollo de fuerzas comerciales que es la base de todos los programas SAI. Hemos trabajado con empresas de primer nivel en farma, tecnología, energía y servicios profesionales.",
+    team2_name: "Red de colaboradores",
+    team2_role: "Especialistas por sector",
+    team2_bio: "Contamos con una red de consultores especializados en los sectores donde trabajamos. Cada proyecto incorpora el perfil más adecuado para el sector y el reto concreto del cliente.",
+    vals_eyebrow: "Nuestra forma de hacer",
+    vals_h2: "Lo que nos define",
+    val1_t: "Sin plantillas",
+    val1_d: "Cada programa parte de escuchar tu contexto — el sector, el equipo, el ciclo de venta. Desde ahí diseñamos. Nunca al revés.",
+    val2_t: "Impacto medible",
+    val2_d: "No trabajamos para que el equipo tenga una buena sensación. Trabajamos para que los resultados sean visibles y cuantificables.",
+    val3_t: "Adaptabilidad",
+    val3_d: "Cada sector, equipo y ciclo comercial es distinto. Nuestra metodología se adapta al contexto — nunca al revés.",
+    val4_t: "Relaciones, no transacciones",
+    val4_d: "El éxito en ventas se trata de construir relaciones duraderas. Nuestra metodología lo refleja en cada programa.",
+    val5_t: "Experiencia real",
+    val5_d: "Todo lo que enseñamos viene de haber estado en el terreno. Los casos que usamos son reales. Las objeciones también.",
+    val6_t: "Continuidad",
+    val6_d: "El aprendizaje no termina el último día de sesión. El seguimiento asegura que el cambio sea estructural y duradero.",
+    sectors_eyebrow2: "Sectores",
+    sectors_h2b: "Dónde trabajamos",
+
+    /* BLOG PAGE */
+    blogp_eyebrow: "Blog",
+    blogp_h1: "El blog de ventas definitivo",
+    blogp_lead: "Ideas, consejos y herramientas para reenfocar tu forma de vender. Sin postureo, sin fórmulas mágicas.",
+    bp1_tag: "Técnica comercial",
+    bp1_t: "Cómo superar objeciones que aparecen cuando ya creías tener el cierre",
+    bp1_exc: "Justo cuando piensas que estás a punto de cerrar, aparece la objeción. No es el momento de rendirse. Es el momento en que los mejores marcan la diferencia.",
+    bp2_tag: "Sector farma",
+    bp2_t: "Licitaciones hospitalarias: la estrategia comercial que marca la diferencia",
+    bp2_exc: "En el sector sanitario las licitaciones son el principal mecanismo de adquisición. Esto es lo que separa a los que ganan.",
+    bp3_tag: "Mentalidad",
+    bp3_t: "Ser comercial hoy: retos, presión y por qué los mejores nunca paran",
+    bp3_exc: "Competencia feroz, clientes exigentes, mercados en cambio constante. Así lo afrontan los que ganan.",
+    bp4_tag: "Proceso de venta",
+    bp4_t: "Por qué la venta es un proceso: cada visita te acerca al resultado",
+    bp4_exc: "El error más común es ver cada visita como un evento aislado. Esta perspectiva lo cambia todo.",
+    bp5_tag: "Farma · B2B",
+    bp5_t: "Cómo hablar con una dirección médica sin sonar a visita comercial",
+    bp5_exc: "Escucha estratégica y preguntas de alto impacto son las herramientas que marcan la diferencia.",
+    bp6_tag: "Desarrollo comercial",
+    bp6_t: "Cómo construir un equipo que no dependa del talento individual",
+    bp6_exc: "Los mejores equipos comerciales tienen algo en común: un método compartido. Así se construye.",
+
+    /* CONTACT PAGE */
+    contact_eyebrow: "Contacto",
+    contact_h1: "Hablemos<br>de tu<br>equipo",
+    contact_email_l: "Email",
+    contact_web_l: "Web",
+    contact_svcs_l: "Servicios",
+    contact_svcs_v: "Formación en ventas · Consultoría comercial",
+    contact_sectors_l: "Sectores",
+    contact_sectors_v: "Farmacéutico · Tecnología · Energía · Servicios profesionales",
+    contact_presence_l: "Presencia",
+    contact_presence_v: "España e Iberoamérica",
+    contact_quote: "\"No ofrecemos soluciones estándar. Escuchamos. Entendemos tu contexto. Y desde ahí, diseñamos una intervención que tenga impacto real.\"",
+    form_name: "Nombre",
+    form_company: "Empresa",
+    form_email: "Email",
+    form_sector_l: "Sector",
+    form_sector_ph: "Selecciona tu sector",
+    form_sector_o1: "Farmacéutico",
+    form_sector_o2: "Tecnología",
+    form_sector_o3: "Energía",
+    form_sector_o4: "Servicios profesionales",
+    form_sector_o5: "Otro",
+    form_svc_l: "¿Qué te interesa?",
+    form_svc_ph: "Selecciona un servicio",
+    form_svc_o1: "Formación en ventas",
+    form_svc_o2: "Consultoría comercial",
+    form_svc_o3: "Los dos",
+    form_svc_o4: "Todavía no lo sé",
+    form_msg_l: "Mensaje",
+    form_msg_ph: "Cuéntanos el reto de tu equipo comercial...",
+    form_submit: "Enviar mensaje →",
+    form_ok: "Mensaje recibido. Te contactamos en menos de 24h.",
+    faq_eyebrow: "Preguntas frecuentes",
+    faq_h2: "Lo esencial, sin rodeos",
+    faq1_q: "¿Los programas son presenciales u online?",
+    faq1_a: "Trabajamos en formato presencial, online y mixto según lo que mejor se adapte al equipo y a la organización. Habitualmente los programas in-company combinan sesiones presenciales con seguimiento digital.",
+    faq2_q: "¿Trabajáis solo con grandes empresas?",
+    faq2_a: "No. Trabajamos con empresas de todos los tamaños, desde equipos comerciales de 5 personas hasta organizaciones con cientos de comerciales en varios países. Lo importante es el reto, no el tamaño.",
+    faq3_q: "¿Cuánto dura un programa de formación?",
+    faq3_a: "Depende del alcance y el objetivo. Los programas más cortos pueden ser de dos o tres jornadas intensivas. Los más completos, con seguimiento incluido, se extienden varios meses. Lo definimos contigo después del diagnóstico inicial.",
+    faq4_q: "¿Cómo se mide el impacto?",
+    faq4_a: "Definimos junto al cliente los indicadores de éxito antes de empezar. Pueden ser cualitativos o cuantitativos. El objetivo es siempre que el impacto sea visible y verificable.",
+    faq5_q: "¿Trabajáis fuera de España?",
+    faq5_a: "Sí. Tenemos experiencia en España e Iberoamérica, tanto en español como en inglés. Hemos trabajado con equipos en varios países de forma simultánea.",
+    page_title: "SAI — Sales Augmented Intelligence | Formación en Ventas",
+  },
+
+  en: {
+    /* NAV */
+    nav_home: "Home",
+    nav_services: "Services",
+    nav_about: "About",
+    nav_blog: "Blog",
+    nav_contact: "Contact",
+
+    /* HERO */
+    hero_eyebrow: "25 years of real-world sales. The genuine article.",
+    hero_h1: "The commercial<br>wisdom of<br><em>a lifetime.</em>",
+    hero_desc: "We transform the way your team understands selling. No templates. No shortcuts. Measurable results.",
+    hero_pill1: "We don't start with theory — we start with your reality",
+    hero_pill2: "We don't give stock answers — we teach the questions that open doors",
+    hero_pill3: "We don't train to entertain — we train your team to sell with purpose",
+    hero_btn_services: "Our services",
+    hero_btn_about: "Who we are",
+    hstat1_l: "Quality of interactions — pharma sector",
+    hstat2_l: "B2B tech pipeline growth in 3 months",
+    hstat3_l: "Years of real commercial experience",
+    hstat4_l: "Sectors: pharma, tech, energy, services",
+
+    /* ABOUT PREVIEW */
+    about_eyebrow: "Why SAI",
+    about_h2: "No templates.<br>Just judgement.",
+    about_p1: "If your team is still relying on generic arguments, repeating pitches that sound identical to the competition, sensing that clients are listening with raised eyebrows… something needs to change.",
+    about_p2: "At SAI we understand that every company, every sector and every team has its own story. We design training programmes with real-world cases, recorded exercises and structured feedback. And we measure everything.",
+    pillar1_t: "Listen with intent",
+    pillar1_d: "Detect what the client truly needs, even when they don't say it.",
+    pillar2_t: "Turn objections around",
+    pillar2_d: "Every objection is an opportunity to go deeper — not to push back.",
+    pillar3_t: "Speak with purpose",
+    pillar3_d: "A message that doesn't sound scripted and genuinely moves people to act.",
+    about_cta: "Meet the team",
+    about_quote: "\"Selling is no longer about pushing. It's about understanding, conversing and building trust.\"",
+    about_author_role: "+30 years of commercial development experience",
+
+    /* SERVICES PREVIEW */
+    svcs_eyebrow: "Services",
+    svcs_h2: "What we do",
+    svcs_lead: "We don't offer off-the-shelf solutions. We listen. We understand your context. We design an intervention that delivers real impact.",
+    svc1_n: "01",
+    svc1_t: "Sales<br>training",
+    svc1_d: "A practical experience built for real people selling in real markets. Using your team's own cases, recorded exercises and concrete feedback. No filler. No tricks.",
+    svc2_n: "02",
+    svc2_t: "Commercial<br>consulting",
+    svc2_d: "Bespoke sales strategies tailored to each business. We work closely with our clients to understand their goals, challenges and long-term vision — and turn those strategies into results.",
+
+    /* PARA QUIEN */
+    pq_eyebrow: "Who is SAI for?",
+    pq_h2: "If you recognise yourself<br>in any of these, let's talk",
+    pq1_t: "Sales directors and managers",
+    pq1_d: "Who want to take their team to the next level and stop relying on individual talent.",
+    pq2_t: "Commercial teams with a technical profile",
+    pq2_d: "Who know the product inside out but need to sharpen the commercial conversation with business decision-makers.",
+    pq3_t: "Companies in complex sectors",
+    pq3_d: "Pharma, technology, energy, professional services. Where selling demands far more than a good catalogue.",
+    pq4_t: "Organisations that have trained before — without results",
+    pq4_d: "Who are looking for a methodology that genuinely changes how their team sells, not a one-day event to tick a box.",
+    pq_cta: "Request information →",
+
+    /* FW QUOTE 1 */
+    fw_quote1: "Do you think Rafael Nadal became a champion by reading <em>manuals?</em>",
+
+    /* CASES */
+    cases_eyebrow: "Real results",
+    cases_h2: "Measurable impact,<br>not a feeling",
+    cases_lead: "At SAI we don't talk about commercial transformation in the abstract. We see it in every client who trains with us.",
+    case1_tag: "Pharmaceutical",
+    case1_n: "+27%",
+    case1_nl: "quality of interactions",
+    case1_b: "Teams with a technical profile struggling to generate strategic conversations with hospital decision-makers. Methodology adapted to the pharma commercial cycle. We trained strategic listening, reframing and high-impact questions — all using real clinical cases from the team's own portfolio.",
+    case2_tag: "B2B Technology",
+    case2_n: "+18%",
+    case2_nl: "pipeline advancement",
+    case2_b: "Outstanding technical expertise but no ability to translate it into strategic commercial conversations with business leaders. Intensive consultative sales programme: pipeline management, commercial proactivity and high-value deal closing. Results within three months.",
+    case3_tag: "Distribution channel",
+    case3_n: "↑",
+    case3_nl: "orders and margin",
+    case3_b: "Low commercial activation and competition driven solely by price. Hybrid programme: consultative selling plus channel leadership with personalised digital follow-up. Reduction in unproductive visits and direct impact on margins.",
+
+    /* TESTIMONIALS */
+    testi_eyebrow: "What our clients say",
+    testi_h2: "Results that speak<br>for themselves",
+    testi1_q: "After a long professional career, this training is one of the best I have ever done. Truly exceptional.",
+    testi1_name: "Javier Arboleda",
+    testi1_role: "General Manager · Shyne-Repsol",
+    testi2_q: "Practical, to the point, tied to business outcomes. This will undoubtedly mark a before and after in our practice.",
+    testi2_name: "Ruth Puentedura",
+    testi2_role: "Roche",
+
+    /* SECTORES */
+    sectors_eyebrow: "Sectors",
+    sectors_h2: "The challenge changes.<br>The goal doesn't.",
+    sectors_lead: "We work with sales teams in sectors where complexity is high and the impact of a sound methodology is at its greatest.",
+    sector1_n: "Pharmaceutical",
+    sector1_d: "Technical teams, hospital tenders, medical decision-makers. High relational complexity.",
+    sector2_n: "Technology",
+    sector2_d: "Long-cycle B2B sales, distribution channels and technical account leadership.",
+    sector3_n: "Energy",
+    sector3_d: "Regulated environments, industrial and corporate clients with multiple stakeholders.",
+    sector4_n: "Professional services",
+    sector4_d: "Consulting and services where the salesperson is part of the product and trust is the primary asset.",
+
+    /* LOGOS */
+    logos_eyebrow: "Companies that trust SAI",
+
+    /* BLOG PREVIEW */
+    blog_eyebrow: "Blog",
+    blog_h2: "The definitive sales blog",
+    blog_lead: "Ideas and tools to sharpen your approach to selling. No posturing. Only things you can use tomorrow in a client conversation.",
+    blog1_tag: "Sales technique",
+    blog1_t: "How to handle objections that arise just when you thought you had the close",
+    blog1_exc: "Just when you think you're about to close, an objection appears. This is not the moment to give up. It's the moment the best salespeople set themselves apart.",
+    blog2_tag: "Pharma sector",
+    blog2_t: "Hospital tenders: the commercial strategy that makes the difference",
+    blog2_exc: "In the healthcare sector, tenders are the primary procurement mechanism. This is what separates those who win from those who don't.",
+    blog3_tag: "Mindset",
+    blog3_t: "Being a sales professional today: why the best never stop learning",
+    blog3_exc: "Fierce competition, demanding clients, ever-changing markets. Here's how the best navigate it.",
+
+    /* FW CTA */
+    fw_cta_q: "Ready for your team to sell with purpose?",
+    fw_cta_btn: "Let's talk about your team →",
+
+    /* FOOTER */
+    footer_tagline: "High-impact sales training for teams that want measurable results — not just another course.",
+    footer_col1: "Services",
+    footer_col2: "Company",
+    footer_col3: "Sectors",
+    footer_svc1: "Sales training",
+    footer_svc2: "Commercial consulting",
+    footer_about: "About us",
+    footer_blog: "Blog",
+    footer_contact: "Contact",
+    footer_s1: "Pharmaceutical",
+    footer_s2: "Technology",
+    footer_s3: "Energy",
+    footer_s4: "Professional services",
+
+    /* SERVICES PAGE */
+    svcp_eyebrow: "Services",
+    svcp_h1: "What we <em>truly</em><br>transform",
+    svcp_p: "We don't offer standard solutions. We listen, understand your context and design an intervention that delivers real impact: in how your team sells, in their attitude and in the results.",
+    svc1p_t: "Sales training",
+    svc1p_b1: "In this world, you either sell or you get sold to. Our training is not a manual. It's a practical, structured experience designed for real people selling in real markets. No filler. No tricks. Only what works.",
+    svc1p_b2: "The objective: to acquire the core competencies of a truly exceptional sales professional today.",
+    svc1p_li1: "Listen with intent and speak with purpose in every interaction",
+    svc1p_li2: "Detect what the client truly needs, even when they don't say it",
+    svc1p_li3: "Turn every objection into an opportunity to go deeper",
+    svc1p_li4: "Internalise an efficient preparation model that streamlines every visit",
+    svc1p_li5: "Develop a clear awareness of the unique and differential value of your proposition",
+    svc1p_li6: "Build a message that doesn't sound scripted and genuinely moves people to act",
+    svc1p_cta: "Request a programme",
+    fw_quote2: "\"We don't train to make the team feel good. We train to make results visible.\"",
+    svc2p_t: "Commercial consulting",
+    svc2p_b1: "We build bespoke sales strategies for each business, always from the perspective of the commercial message and how it's delivered by the sales force.",
+    svc2p_b2: "We work in close collaboration with our clients to understand their objectives, challenges and long-term vision. We seek a tailored approach that develops strategies incorporating sustainable competitive advantages.",
+    svc2p_li1: "Full diagnostic of the current commercial process",
+    svc2p_li2: "Design and implementation of a bespoke sales strategy",
+    svc2p_li3: "Strengthening the differential value message",
+    svc2p_li4: "Channel leadership and distributor management",
+    svc2p_li5: "Key Account Management in complex environments",
+    svc2p_li6: "Follow-up and impact measurement",
+    svc2p_cta: "Speak to a consultant",
+    logos_eyebrow2: "Clients who trust SAI",
+    cases_eyebrow2: "Case studies",
+    cases_h2b: "What the numbers say",
+
+    /* NOSOTROS */
+    about_pg_eyebrow: "About us",
+    about_pg_h1: "25 years transforming<br>commercial teams",
+    about_pg_p1: "We live in an era of constant change. At SAI we believe the sales sector should not be left behind. We are passionate about equipping teams with the tools they need to stand out in this competitive landscape.",
+    about_pg_p2: "Success in sales is not just about closing a deal — it's about building lasting relationships. Our commitment is to the future of sales: driven by intelligence, effectiveness and genuine human connection.",
+    fw_quote3: "\"We are sales professionals. We sell ourselves, every single day.\"",
+    team_eyebrow: "The team",
+    team_h2: "The people behind SAI",
+    team1_name: "Jacobo Ducay",
+    team1_role: "Founders · Commercial development",
+    team1_bio: "25 years of real-world sales experience — not PowerPoint experience. Authors of the commercial force development methodology that underpins every SAI programme. We have worked with leading companies in pharma, technology, energy and professional services.",
+    team2_name: "Our network of associates",
+    team2_role: "Sector specialists",
+    team2_bio: "We have a network of specialist consultants across the sectors we serve. Each project brings in the most suitable profile for the sector and the client's specific challenge.",
+    vals_eyebrow: "How we work",
+    vals_h2: "What defines us",
+    val1_t: "No templates",
+    val1_d: "Every programme starts by listening to your context — the sector, the team, the sales cycle. We design from there. Never the other way round.",
+    val2_t: "Measurable impact",
+    val2_d: "We don't work to make the team feel good about the experience. We work to make results visible and quantifiable.",
+    val3_t: "Adaptability",
+    val3_d: "Every sector, team and commercial cycle is different. Our methodology adapts to the context — never the other way round.",
+    val4_t: "Relationships, not transactions",
+    val4_d: "Success in sales means building lasting relationships. Our methodology reflects this in every programme.",
+    val5_t: "Real experience",
+    val5_d: "Everything we teach comes from having been in the field. The cases we use are real. The objections we train are real.",
+    val6_t: "Continuity",
+    val6_d: "Learning doesn't end on the last day of the programme. Our follow-up ensures the change is structural and lasting.",
+    sectors_eyebrow2: "Sectors",
+    sectors_h2b: "Where we work",
+
+    /* BLOG PAGE */
+    blogp_eyebrow: "Blog",
+    blogp_h1: "The definitive sales blog",
+    blogp_lead: "Ideas, insights and tools to sharpen your approach to selling. No posturing, no magic formulas.",
+    bp1_tag: "Sales technique",
+    bp1_t: "How to handle objections that appear just when you thought you had the close",
+    bp1_exc: "Just when you think you're about to close, an objection appears. This is not the moment to give up. It's the moment the best set themselves apart.",
+    bp2_tag: "Pharma sector",
+    bp2_t: "Hospital tenders: the commercial strategy that makes the difference",
+    bp2_exc: "In the healthcare sector, tenders are the primary procurement mechanism. This is what separates those who win.",
+    bp3_tag: "Mindset",
+    bp3_t: "Being a sales professional today: why the best never stop learning",
+    bp3_exc: "Fierce competition, demanding clients, ever-changing markets. Here's how the best navigate it.",
+    bp4_tag: "Sales process",
+    bp4_t: "Why selling is a process: every visit brings you closer to the result",
+    bp4_exc: "The most common mistake is viewing each visit as an isolated event. This perspective changes everything.",
+    bp5_tag: "Pharma · B2B",
+    bp5_t: "How to speak with a medical directorate without sounding like a sales call",
+    bp5_exc: "Strategic listening and high-impact questions are the tools that make the difference with hospital decision-makers.",
+    bp6_tag: "Commercial development",
+    bp6_t: "How to build a team that doesn't depend on individual talent",
+    bp6_exc: "The best commercial teams share one thing: a common method. Here's how to build it from scratch.",
+
+    /* CONTACT PAGE */
+    contact_eyebrow: "Contact",
+    contact_h1: "Let's talk about<br>your<br>team",
+    contact_email_l: "Email",
+    contact_web_l: "Website",
+    contact_svcs_l: "Services",
+    contact_svcs_v: "Sales training · Commercial consulting",
+    contact_sectors_l: "Sectors",
+    contact_sectors_v: "Pharmaceutical · Technology · Energy · Professional services",
+    contact_presence_l: "Presence",
+    contact_presence_v: "Spain and Latin America",
+    contact_quote: "\"We don't offer standard solutions. We listen. We understand your context. And from there, we design an intervention that delivers real impact.\"",
+    form_name: "Name",
+    form_company: "Company",
+    form_email: "Email",
+    form_sector_l: "Sector",
+    form_sector_ph: "Select your sector",
+    form_sector_o1: "Pharmaceutical",
+    form_sector_o2: "Technology",
+    form_sector_o3: "Energy",
+    form_sector_o4: "Professional services",
+    form_sector_o5: "Other",
+    form_svc_l: "What are you interested in?",
+    form_svc_ph: "Select a service",
+    form_svc_o1: "Sales training",
+    form_svc_o2: "Commercial consulting",
+    form_svc_o3: "Both",
+    form_svc_o4: "Not sure yet",
+    form_msg_l: "Message",
+    form_msg_ph: "Tell us about your team's commercial challenge...",
+    form_submit: "Send message →",
+    form_ok: "Message received. We'll be in touch within 24 hours.",
+    faq_eyebrow: "Frequently asked questions",
+    faq_h2: "The essentials, straight to the point",
+    faq1_q: "Are the programmes in-person or online?",
+    faq1_a: "We work in-person, online and blended formats, depending on what best suits the team and the organisation. In-company programmes typically combine in-person sessions with digital follow-up.",
+    faq2_q: "Do you only work with large companies?",
+    faq2_a: "Not at all. We work with businesses of all sizes, from commercial teams of five people to organisations with hundreds of salespeople across multiple countries. What matters is the challenge, not the size.",
+    faq3_q: "How long does a training programme last?",
+    faq3_a: "It depends on the scope and objective. Shorter programmes can run over two or three intensive days. More comprehensive ones, including follow-up, extend over several months. We define this with you following an initial diagnostic.",
+    faq4_q: "How is impact measured?",
+    faq4_a: "We define the success indicators with the client before we begin. These can be qualitative or quantitative. The goal is always to ensure impact is visible and verifiable.",
+    faq5_q: "Do you work outside Spain?",
+    faq5_a: "Yes. We have experience across Spain and Latin America, working in both Spanish and English. We have run programmes for teams in multiple countries simultaneously.",
+    page_title: "SAI — Sales Augmented Intelligence | Sales Training",
+  }
+};
+
+
+let currentLang = 'es';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btnES').classList.toggle('active', lang === 'es');
+  document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[lang][key] !== undefined) {
+      if (el.tagName === 'TITLE') { document.title = T[lang][key]; }
+      else { el.innerHTML = T[lang][key]; }
+    }
+  });
+  updateAll(lang);
+  try { localStorage.setItem('sai_lang', lang); } catch(e){}
+}
+
+function sw(id, text) {
+  const el = document.getElementById(id);
+  if (el && text !== undefined) el.innerHTML = text;
+}
+
+function updateAll(lang) {
+  const t = T[lang];
+  // HOME
+  sw('ey_about',t.about_eyebrow); sw('h2_about',t.about_h2); sw('p1_about',t.about_p1); sw('p2_about',t.about_p2);
+  sw('pillar1_t',t.pillar1_t); sw('pillar1_d',t.pillar1_d); sw('pillar2_t',t.pillar2_t); sw('pillar2_d',t.pillar2_d);
+  sw('pillar3_t',t.pillar3_t); sw('pillar3_d',t.pillar3_d); sw('about_cta_link',t.about_cta);
+  sw('svcs_eyebrow',t.svcs_eyebrow); sw('svcs_h2',t.svcs_h2); sw('svcs_lead',t.svcs_lead);
+  sw('svc1_t',t.svc1_t); sw('svc1_d',t.svc1_d); sw('svc2_t',t.svc2_t); sw('svc2_d',t.svc2_d);
+  sw('pq_eyebrow',t.pq_eyebrow); sw('pq_h2',t.pq_h2);
+  sw('pq1_t',t.pq1_t); sw('pq1_d',t.pq1_d); sw('pq2_t',t.pq2_t); sw('pq2_d',t.pq2_d);
+  sw('pq3_t',t.pq3_t); sw('pq3_d',t.pq3_d); sw('pq4_t',t.pq4_t); sw('pq4_d',t.pq4_d); sw('pq_cta',t.pq_cta);
+  sw('cases_eyebrow',t.cases_eyebrow); sw('cases_h2',t.cases_h2); sw('cases_lead',t.cases_lead);
+  sw('case1_tag',t.case1_tag); sw('case1_nl',t.case1_nl); sw('case1_b',t.case1_b);
+  sw('case2_tag',t.case2_tag); sw('case2_nl',t.case2_nl); sw('case2_b',t.case2_b);
+  sw('case3_tag',t.case3_tag); sw('case3_nl',t.case3_nl); sw('case3_b',t.case3_b);
+  sw('testi_h2',t.testi_h2); sw('testi2_role',t.testi2_role);
+  sw('sectors_eyebrow',t.sectors_eyebrow); sw('sectors_h2',t.sectors_h2); sw('sectors_lead',t.sectors_lead);
+  sw('sector1_n',t.sector1_n); sw('sector1_d',t.sector1_d); sw('sector2_n',t.sector2_n); sw('sector2_d',t.sector2_d);
+  sw('sector3_n',t.sector3_n); sw('sector3_d',t.sector3_d); sw('sector4_n',t.sector4_n); sw('sector4_d',t.sector4_d);
+  sw('blog_eyebrow',t.blog_eyebrow); sw('blog_h2',t.blog_h2); sw('blog_lead',t.blog_lead);
+  sw('blog1_tag',t.blog1_tag); sw('blog1_t',t.blog1_t); sw('blog1_exc',t.blog1_exc);
+  sw('blog2_tag',t.blog2_tag); sw('blog2_t',t.blog2_t); sw('blog2_exc',t.blog2_exc);
+  sw('blog3_tag',t.blog3_tag); sw('blog3_t',t.blog3_t); sw('blog3_exc',t.blog3_exc);
+  // FOOTER (all pages)
+  document.querySelectorAll('.footer-tagline-t').forEach(el=>el.innerHTML=t.footer_tagline);
+  document.querySelectorAll('.footer-svc1-t').forEach(el=>el.innerHTML=t.footer_svc1);
+  document.querySelectorAll('.footer-svc2-t').forEach(el=>el.innerHTML=t.footer_svc2);
+  document.querySelectorAll('.footer-about-t').forEach(el=>el.innerHTML=t.footer_about);
+  document.querySelectorAll('.footer-blog-t').forEach(el=>el.innerHTML=t.footer_blog);
+  document.querySelectorAll('.footer-nav-contact-t').forEach(el=>el.innerHTML=t.nav_contact);
+  document.querySelectorAll('.footer-col1-t').forEach(el=>el.innerHTML=t.footer_col1);
+  document.querySelectorAll('.footer-col2-t').forEach(el=>el.innerHTML=t.footer_col2);
+  document.querySelectorAll('.footer-col3-t').forEach(el=>el.innerHTML=t.footer_col3);
+  document.querySelectorAll('.footer-s1-t').forEach(el=>el.innerHTML=t.footer_s1);
+  document.querySelectorAll('.footer-s2-t').forEach(el=>el.innerHTML=t.footer_s2);
+  document.querySelectorAll('.footer-s3-t').forEach(el=>el.innerHTML=t.footer_s3);
+  document.querySelectorAll('.footer-s4-t').forEach(el=>el.innerHTML=t.footer_s4);
+  // SERVICES PAGE
+  sw('svcp_eyebrow',t.svcp_eyebrow); sw('svcp_h1',t.svcp_h1); sw('svcp_p',t.svcp_p);
+  sw('svc1p_t',t.svc1p_t); sw('svc1p_b1',t.svc1p_b1); sw('svc1p_b2',t.svc1p_b2);
+  sw('svc1p_li1',t.svc1p_li1); sw('svc1p_li2',t.svc1p_li2); sw('svc1p_li3',t.svc1p_li3);
+  sw('svc1p_li4',t.svc1p_li4); sw('svc1p_li5',t.svc1p_li5); sw('svc1p_li6',t.svc1p_li6);
+  sw('svc1p_cta',t.svc1p_cta); sw('svc2p_t',t.svc2p_t); sw('svc2p_b1',t.svc2p_b1); sw('svc2p_b2',t.svc2p_b2);
+  sw('svc2p_li1',t.svc2p_li1); sw('svc2p_li2',t.svc2p_li2); sw('svc2p_li3',t.svc2p_li3);
+  sw('svc2p_li4',t.svc2p_li4); sw('svc2p_li5',t.svc2p_li5); sw('svc2p_li6',t.svc2p_li6);
+  sw('svc2p_cta',t.svc2p_cta); sw('logos_eyebrow2',t.logos_eyebrow2);
+  sw('cases_eyebrow2',t.cases_eyebrow2); sw('cases_h2b',t.cases_h2b);
+  sw('case1_tag_b',t.case1_tag); sw('case2_tag_b',t.case2_tag); sw('case3_tag_b',t.case3_tag);
+  sw('testi_eyebrow2',t.testi_eyebrow);
+  // NOSOTROS
+  sw('about_pg_eyebrow',t.about_pg_eyebrow); sw('about_pg_h1',t.about_pg_h1);
+  sw('about_pg_p1',t.about_pg_p1); sw('about_pg_p2',t.about_pg_p2);
+  sw('team_eyebrow',t.team_eyebrow); sw('team_h2',t.team_h2);
+  sw('team1_name',t.team1_name); sw('team1_role',t.team1_role); sw('team1_bio',t.team1_bio);
+  sw('team2_name',t.team2_name); sw('team2_role',t.team2_role); sw('team2_bio',t.team2_bio);
+  sw('vals_eyebrow',t.vals_eyebrow); sw('vals_h2',t.vals_h2);
+  sw('val1_t',t.val1_t); sw('val1_d',t.val1_d); sw('val2_t',t.val2_t); sw('val2_d',t.val2_d);
+  sw('val3_t',t.val3_t); sw('val3_d',t.val3_d); sw('val4_t',t.val4_t); sw('val4_d',t.val4_d);
+  sw('val5_t',t.val5_t); sw('val5_d',t.val5_d); sw('val6_t',t.val6_t); sw('val6_d',t.val6_d);
+  sw('sectors_eyebrow2',t.sectors_eyebrow2); sw('sectors_h2b',t.sectors_h2b);
+  sw('sector1_n_b',t.sector1_n); sw('sector1_d_b',t.sector1_d);
+  sw('sector2_n_b',t.sector2_n); sw('sector2_d_b',t.sector2_d);
+  sw('sector3_n_b',t.sector3_n); sw('sector3_d_b',t.sector3_d);
+  sw('sector4_n_b',t.sector4_n); sw('sector4_d_b',t.sector4_d);
+  // BLOG PAGE
+  sw('blogp_eyebrow',t.blogp_eyebrow); sw('blogp_h1',t.blogp_h1); sw('blogp_lead',t.blogp_lead);
+  ['bp1','bp2','bp3','bp4','bp5','bp6'].forEach(k=>{sw(k+'_tag',t[k+'_tag']);sw(k+'_t',t[k+'_t']);sw(k+'_exc',t[k+'_exc']);});
+  // CONTACT
+  sw('contact_eyebrow',t.contact_eyebrow); sw('contact_h1_t',t.contact_h1);
+  sw('contact_email_l',t.contact_email_l); sw('contact_web_l',t.contact_web_l);
+  sw('contact_svcs_l',t.contact_svcs_l); sw('contact_svcs_v',t.contact_svcs_v);
+  sw('contact_sectors_l',t.contact_sectors_l); sw('contact_sectors_v',t.contact_sectors_v);
+  sw('contact_presence_l',t.contact_presence_l); sw('contact_presence_v',t.contact_presence_v);
+  sw('contact_quote_t',t.contact_quote);
+  const n = document.getElementById('inp_name'); if(n) n.placeholder=t.form_name;
+  const c = document.getElementById('inp_company'); if(c) c.placeholder=t.form_company;
+  const m = document.getElementById('inp_msg'); if(m) m.placeholder=t.form_msg_ph;
+  const ll = document.getElementById('lbl_name'); if(ll) ll.textContent=t.form_name;
+  const lc = document.getElementById('lbl_company'); if(lc) lc.textContent=t.form_company;
+  const le = document.getElementById('lbl_email'); if(le) le.textContent=t.form_email;
+  const ls = document.getElementById('lbl_sector'); if(ls) ls.textContent=t.form_sector_l;
+  const lv = document.getElementById('lbl_svc'); if(lv) lv.textContent=t.form_svc_l;
+  const lmsg = document.getElementById('lbl_msg'); if(lmsg) lmsg.textContent=t.form_msg_l;
+  const ss = document.getElementById('sel_sector'); if(ss && ss.options[0]) ss.options[0].text=t.form_sector_ph;
+  const sv = document.getElementById('sel_svc'); if(sv && sv.options[0]) sv.options[0].text=t.form_svc_ph;
+  sw('faq_eyebrow',t.faq_eyebrow); sw('faq_h2',t.faq_h2);
+  ['1','2','3','4','5'].forEach(n=>{sw('faq'+n+'_q',t['faq'+n+'_q']);sw('faq'+n+'_a',t['faq'+n+'_a']);});
+  document.title = t.page_title;
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  let saved; try{saved=localStorage.getItem('sai_lang');}catch(e){}
+  const bl = (navigator.language||navigator.userLanguage||'es');
+  const def = saved||(bl.startsWith('en')?'en':'es');
+  if(def!=='es') setLang(def);
+});
+</script>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function handleForm(e){
+  e.preventDefault();
+  document.getElementById('form-ok').style.display='block';
+  e.target.querySelectorAll('input,selec
+</html>
